@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#f59e0b" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="لغتي" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لُغَتِي خُطْوَةً بِخُطْوَةٍ - نُصُوصٌ مُشَكَّلَةٌ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;
+  --surface:#1a1d27;
+  --surface2:#22263a;
+  --border:#2e3348;
+  --accent:#f5a623;
+  --accent2:#4ecdc4;
+  --accent3:#ff6b9d;
+  --text:#eef2ff;
+  --muted:#8892b0;
+  --green:#43d9ad;
+  --red:#ff5370;
+  --blue:#82aaff;
+  --purple:#c792ea;
+  --yellow:#ffcb6b;
+  --pink:#ff6b9d;
+  --orange:#f5a623;
+  --cyan:#4ecdc4;
+  --ink:#eef2ff;
+  --card:#1a1d27;
+  --soft:#22263a;
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Tahoma","Arial",sans-serif;color:var(--ink);min-height:100vh;background:
+radial-gradient(circle at 12% 8%,rgba(255,209,102,.55),transparent 25%),radial-gradient(circle at 84% 12%,rgba(255,111,177,.35),transparent 28%),radial-gradient(circle at 52% 92%,rgba(36,198,220,.32),transparent 30%),linear-gradient(135deg,#fef7ff 0%,#eef9ff 52%,#fff9ec 100%);}
+button,input{font-family:inherit}.app{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:22px 0 48px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand h1{font-size:clamp(27px,4vw,46px);margin:0;color:#1f2a44}.brand p{margin:8px 0 0;color:var(--muted);font-weight:700}.pill{background:#fff;border:2px solid rgba(139,92,246,.18);border-radius:999px;padding:12px 16px;font-weight:900;color:#6d28d9;box-shadow:0 10px 22px rgba(139,92,246,.15);white-space:nowrap}.card{background:rgba(255,255,255,.94);border:2px solid rgba(255,255,255,.78);box-shadow:var(--shadow);border-radius:34px;padding:clamp(16px,3vw,32px);min-height:620px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}.mascot{width:104px;height:104px;border-radius:32px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#fff6b8,#ffd1e8);box-shadow:0 14px 26px rgba(255,111,177,.22);margin-bottom:16px}.hero h2,.screen-title{font-size:clamp(26px,4vw,42px);margin:0 0 12px}.hero p,.helper{font-size:20px;line-height:1.9;color:var(--muted);margin:0 0 18px}.input{width:100%;border:3px solid #dbeafe;border-radius:22px;padding:16px 18px;font-size:20px;outline:0;margin:10px 0 14px;background:#fff}.input:focus{border-color:var(--pink);box-shadow:0 0 0 5px rgba(255,111,177,.14)}.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:20px;padding:14px 20px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px rgba(36,48,71,.11);transition:.18s transform,.18s filter}.btn:hover{transform:translateY(-2px);filter:saturate(1.1)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple))}.success{color:#fff;background:linear-gradient(135deg,var(--green),#16a085)}.warning{color:#4a2e00;background:linear-gradient(135deg,var(--yellow),#ffb703)}.ghost{color:#2563eb;background:#eef6ff;border:2px solid #d8eaff}.danger{color:#fff;background:linear-gradient(135deg,var(--red),#f97316)}.visual-stack{position:relative;min-height:420px}.bubble{position:absolute;background:#fff;border:2px solid #eef2ff;border-radius:28px;padding:18px;text-align:center;font-size:54px;box-shadow:0 18px 36px rgba(36,48,71,.12)}.bubble span{display:block;font-size:18px;font-weight:900;margin-top:8px}.bubble:nth-child(1){top:20px;right:20px}.bubble:nth-child(2){top:140px;left:60px}.bubble:nth-child(3){bottom:20px;right:130px}.maphead,.stagehead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.stage-card{border:3px solid #fff;border-radius:28px;padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;color:#1f2a44;background:#fff;box-shadow:0 12px 28px rgba(36,48,71,.10)}.stage-card:nth-child(1){background:linear-gradient(180deg,#fff,#fff1f7)}.stage-card:nth-child(2){background:linear-gradient(180deg,#fff,#effdf5)}.stage-card:nth-child(3){background:linear-gradient(180deg,#fff,#eef6ff)}.stage-card:nth-child(4){background:linear-gradient(180deg,#fff,#fff8e1)}.stage-card:nth-child(5){background:linear-gradient(180deg,#fff,#f3efff)}.stage-card:nth-child(6){background:linear-gradient(180deg,#fff,#e9fbff)}.locked{opacity:.55;filter:grayscale(.45)}.icon{font-size:54px}.badge{display:inline-flex;background:#fff;border:2px solid rgba(139,92,246,.18);color:#6d28d9;border-radius:999px;padding:7px 12px;font-weight:900}.stars{font-size:27px;color:#ffb703;letter-spacing:2px}.progress{flex:1;max-width:520px}.bar{height:15px;border-radius:999px;background:#eaf1fb;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));transition:.25s}.scene{background:#fff;border:3px dashed #c7ddff;border-radius:30px;min-height:260px;display:grid;place-items:center;overflow:hidden;padding:10px;margin-bottom:18px}.scene svg{width:100%;max-height:280px}.lesson-text{font-size:clamp(22px,3vw,34px);line-height:2.15;font-weight:900;margin:0 0 14px;font-feature-settings:"kern" 1;}.question{font-size:clamp(21px,3vw,31px);margin:12px 0;font-weight:900;line-height:2.05;}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}.option{background:#fff;border:3px solid #dbeafe;color:#1f2a44;border-radius:22px;min-height:80px;padding:14px;font-size:19px;font-weight:900;display:grid;place-items:center;text-align:center}.option.selected{border-color:var(--purple);box-shadow:0 0 0 5px rgba(139,92,246,.13)}.option.correct{border-color:var(--green);background:#ecfdf5}.option.wrong{border-color:var(--red);background:#fff1f2}.feedback{margin-top:16px;padding:15px 17px;border-radius:20px;font-size:18px;font-weight:900;line-height:1.8}.feedback.good{background:#ecfdf5;border:2px solid #bbf7d0;color:#067647}.feedback.bad{background:#fff1f2;border:2px solid #fecdd3;color:#b42318}.hidden{display:none!important}.game-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}.game-card{border:0;border-radius:28px;padding:22px;text-align:right;min-height:160px;color:#172033;background:#fff;box-shadow:0 12px 24px rgba(36,48,71,.12)}.game-card:nth-child(1){background:linear-gradient(135deg,#dbeafe,#fff)}.game-card:nth-child(2){background:linear-gradient(135deg,#dcfce7,#fff)}.game-card:nth-child(3){background:linear-gradient(135deg,#fef3c7,#fff)}.game-card:nth-child(4){background:linear-gradient(135deg,#fce7f3,#fff)}.game-card:nth-child(5){background:linear-gradient(135deg,#ede9fe,#fff)}.game-card:nth-child(6){background:linear-gradient(135deg,#cffafe,#fff)}.game-card:nth-child(7){background:linear-gradient(135deg,#ffedd5,#fff)}.game-card .gicon{font-size:44px}.game-card h3{margin:8px 0 6px;font-size:22px}.game-card p{margin:0;color:#64748b;line-height:1.6;font-size:16px}.word-bank,.target-grid,.memory-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.word{background:#fff;border:3px solid #dbeafe;border-radius:20px;padding:12px 18px;font-size:21px;font-weight:900;cursor:pointer}.word.active{border-color:var(--purple);background:#f5f3ff}.target{flex:1;min-width:210px;min-height:115px;border:3px dashed #a5b4fc;border-radius:24px;padding:12px;background:#f8fbff;text-align:center;font-weight:900;display:flex;flex-direction:column;justify-content:flex-start;gap:10px}.target .smallscene{min-height:145px;display:block;overflow:hidden;border-radius:18px;background:#fff;border:2px solid #dbeafe}.target span{display:block;background:#fff;border:2px solid #dbeafe;border-radius:16px;padding:9px 10px;color:#334155;font-size:18px;line-height:1.4;min-height:48px}.word-bank{position:relative;z-index:2}.word{position:relative;z-index:2}.pair-scene-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:14px}.sequence{display:grid;gap:12px}.seq-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:3px solid #dbeafe;border-radius:22px;padding:12px}.num{width:36px;height:36px;border-radius:50%;background:#eff6ff;display:grid;place-items:center;font-weight:900}.mini-btn{border:0;border-radius:14px;padding:9px 12px;background:#eef2ff;color:#4338ca;font-weight:900}.memory-card{width:calc(25% - 10px);min-width:112px;min-height:95px;border-radius:22px;border:3px solid #dbeafe;background:linear-gradient(135deg,#8b5cf6,#24c6dc);display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff;cursor:pointer;text-align:center;padding:10px}.memory-card.open,.memory-card.matched{background:#fff;color:#172033}.memory-card.matched{border-color:var(--green);background:#ecfdf5}.report{background:#fff;border:3px solid #dbeafe;border-radius:28px;padding:20px}.table{width:100%;border-collapse:collapse;margin-top:14px}.table th,.table td{border:1px solid #dbeafe;padding:12px;text-align:right}.table th{background:#eef6ff}.note-box{background:#fff8e1;border:2px solid #fde68a;border-radius:22px;padding:16px;line-height:1.8;font-weight:800}.printonly{display:none}@media(max-width:780px){.hero{grid-template-columns:1fr}.visual-stack{display:none}.topbar,.maphead,.stagehead{flex-direction:column;align-items:stretch}.memory-card{width:calc(50% - 10px)}.card{min-height:auto}.scene{min-height:210px}}@media print{body{background:#fff}.topbar,.btnrow,.stagehead{display:none}.card{box-shadow:none;border:0}.printonly{display:block}}
+
+
+/* ===== تنسيق الألوان الداكنة المستوحى من ملف الألوان المرفق ===== */
+body{
+  font-family:'Tajawal','Noto Naskh Arabic','Amiri','Scheherazade New','Tahoma','Arial',sans-serif !important;
+  color:var(--text) !important;
+  background:var(--bg) !important;
+  background-image:
+    radial-gradient(ellipse at 15% 10%, rgba(245,166,35,.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 5%, rgba(78,205,196,.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 95%, rgba(255,107,157,.06) 0%, transparent 40%) !important;
+}
+.app{width:min(1120px,calc(100% - 24px)) !important;}
+.topbar{
+  background:var(--surface) !important;
+  border:1px solid var(--border) !important;
+  border-radius:22px !important;
+  padding:16px 24px !important;
+  box-shadow:0 14px 40px rgba(0,0,0,.28) !important;
+}
+.brand h1{
+  background:linear-gradient(135deg,var(--accent),var(--accent2)) !important;
+  -webkit-background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  background-clip:text !important;
+  font-weight:900 !important;
+}
+.brand p{color:var(--muted) !important;}
+.pill{
+  background:linear-gradient(135deg,var(--accent),#e08e00) !important;
+  color:#1a1000 !important;
+  border:0 !important;
+  box-shadow:0 6px 20px rgba(245,166,35,.30) !important;
+}
+.card{
+  background:var(--surface) !important;
+  border:1px solid var(--border) !important;
+  box-shadow:var(--shadow) !important;
+  border-radius:28px !important;
+}
+.hero h2,.screen-title,.lesson-text,.question,.stage-card h3,.game-card h3{color:var(--text) !important;}
+.hero p,.helper,.stage-card p,.game-card p{color:var(--muted) !important;}
+.mascot,.bubble{
+  background:var(--surface2) !important;
+  border:1px solid var(--border) !important;
+  box-shadow:0 12px 32px rgba(0,0,0,.30) !important;
+}
+.input{
+  background:var(--surface2) !important;
+  border:2px solid var(--border) !important;
+  color:var(--text) !important;
+  box-shadow:none !important;
+}
+.input:focus{border-color:var(--accent) !important;box-shadow:0 0 0 4px rgba(245,166,35,.14) !important;}
+.primary{
+  color:#1a1000 !important;
+  background:linear-gradient(135deg,var(--accent),#e08e00) !important;
+  box-shadow:0 8px 24px rgba(245,166,35,.30) !important;
+}
+.success{color:#001a14 !important;background:linear-gradient(135deg,var(--green),#2bb399) !important;}
+.warning{color:#201300 !important;background:linear-gradient(135deg,var(--yellow),var(--accent)) !important;}
+.ghost{
+  color:var(--text) !important;
+  background:var(--surface2) !important;
+  border:1px solid var(--border) !important;
+}
+.danger{background:linear-gradient(135deg,var(--red),#d43562) !important;color:#fff !important;}
+.stage-card{
+  background:var(--surface2) !important;
+  border:1px solid var(--border) !important;
+  color:var(--text) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.26) !important;
+  transition:.2s transform,.2s border-color,.2s box-shadow !important;
+}
+.stage-card:nth-child(n){background:var(--surface2) !important;}
+.stage-card:not(.locked):hover{transform:translateY(-3px) !important;border-color:rgba(245,166,35,.45) !important;}
+.locked{opacity:.35 !important;filter:grayscale(.7) !important;}
+.badge{
+  background:rgba(78,205,196,.12) !important;
+  border:1px solid rgba(78,205,196,.25) !important;
+  color:var(--accent2) !important;
+}
+.stars{color:var(--accent) !important;}
+.bar{background:var(--surface2) !important;border:1px solid var(--border) !important;}
+.bar span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)) !important;}
+.scene{
+  background:var(--surface2) !important;
+  border:1px solid var(--border) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.02) !important;
+}
+.option{
+  background:var(--surface2) !important;
+  border:2px solid var(--border) !important;
+  color:var(--text) !important;
+}
+.option:hover{border-color:var(--accent) !important;background:rgba(245,166,35,.07) !important;}
+.option.selected{border-color:var(--accent) !important;background:rgba(245,166,35,.10) !important;box-shadow:0 0 0 4px rgba(245,166,35,.12) !important;}
+.option.correct{border-color:var(--green) !important;background:rgba(67,217,173,.10) !important;color:var(--green) !important;}
+.option.wrong{border-color:var(--red) !important;background:rgba(255,83,112,.09) !important;color:var(--red) !important;}
+.feedback.good{background:rgba(67,217,173,.10) !important;border:1px solid rgba(67,217,173,.30) !important;color:var(--green) !important;}
+.feedback.bad{background:rgba(255,83,112,.09) !important;border:1px solid rgba(255,83,112,.28) !important;color:var(--red) !important;}
+.game-card{
+  background:var(--surface2) !important;
+  border:1px solid var(--border) !important;
+  color:var(--text) !important;
+  box-shadow:0 14px 30px rgba(0,0,0,.24) !important;
+  transition:.2s transform,.2s border-color !important;
+}
+.game-card:nth-child(n){background:var(--surface2) !important;}
+.game-card:not(:disabled):hover{transform:translateY(-3px) !important;border-color:rgba(78,205,196,.45) !important;}
+.word,.target,.seq-item,.memory-card.open,.memory-card.matched,.report{
+  background:var(--surface2) !important;
+  border-color:var(--border) !important;
+  color:var(--text) !important;
+}
+.word{border:2px solid var(--border) !important;}
+.word.active{border-color:var(--accent2) !important;background:rgba(78,205,196,.10) !important;}
+.target{border:2px dashed var(--border) !important;color:var(--muted) !important;}
+.target:hover{border-color:var(--accent2) !important;}
+.seq-item{border:1px solid var(--border) !important;}
+.num{background:rgba(245,166,35,.15) !important;border:1px solid rgba(245,166,35,.30) !important;color:var(--accent) !important;}
+.mini-btn{background:var(--surface) !important;color:var(--blue) !important;border:1px solid var(--border) !important;}
+.memory-card{
+  background:linear-gradient(135deg,#2e3a6e,#1a2a55) !important;
+  border:2px solid var(--border) !important;
+  color:var(--text) !important;
+}
+.memory-card.matched{border-color:var(--green) !important;background:rgba(67,217,173,.10) !important;color:var(--green) !important;}
+.table th,.table td{border:1px solid var(--border) !important;color:var(--text) !important;}
+.table th{background:rgba(245,166,35,.08) !important;color:var(--accent) !important;}
+.table tr:nth-child(even) td{background:rgba(255,255,255,.025) !important;}
+.note-box{
+  background:rgba(245,166,35,.08) !important;
+  border:1px solid rgba(245,166,35,.22) !important;
+  color:var(--accent) !important;
+}
+.small-note, .stage-meta{color:var(--muted) !important;}
+@media print{
+  body{background:#fff !important;color:#000 !important;}
+  .card{background:#fff !important;color:#000 !important;box-shadow:none !important;border:0 !important;}
+  .table th,.table td{color:#000 !important;border:1px solid #ddd !important;}
+}
+
+
+.lesson-scene-img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;border-radius:18px;display:block;margin:auto;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.question-illustration{margin:0 0 14px}
+.stage-thumb{margin:10px 0 12px}
+.stage-thumb-img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:16px;display:block;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+
+
+/* إصلاح عرض صور Adobe Firefly: إظهار الصورة كاملة بدون قص */
+.scene:has(.lesson-scene-img){
+  aspect-ratio:16/9;
+  min-height:0 !important;
+  height:auto;
+  max-height:none !important;
+  padding:10px;
+  background:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.lesson-scene-img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;border-radius:18px;display:block;margin:auto;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.question-illustration{
+  aspect-ratio:16/9;
+  min-height:0 !important;
+  max-height:none !important;
+}
+.stage-thumb{
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:16px;
+  background:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.stage-thumb-img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:16px;display:block;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.option .scene:has(.lesson-scene-img){
+  aspect-ratio:16/9;
+  min-height:120px !important;
+}
+@media(max-width:760px){
+  .scene:has(.lesson-scene-img){aspect-ratio:16/9;padding:6px}
+}
+
+
+/* Basel assistant - modern animated safe mode: no misplaced mouth overlay */
+.basel-assistant{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(239,246,255,.98));border:3px solid #bfdbfe;border-radius:30px;padding:18px 18px;margin:0 0 18px;box-shadow:0 18px 34px rgba(36,48,71,.14);position:relative;overflow:hidden}
+.basel-assistant::before{content:'';position:absolute;inset:auto -25% -55% auto;width:220px;height:220px;background:radial-gradient(circle,rgba(96,165,250,.18),transparent 65%);pointer-events:none}
+.basel-assistant.happy{border-color:#86efac;background:linear-gradient(135deg,#ecfdf5,#fff)}
+.basel-assistant.supportive{border-color:#fcd34d;background:linear-gradient(135deg,#fffbeb,#fff)}
+.basel-assistant.excited{border-color:#93c5fd;background:linear-gradient(135deg,#eff6ff,#fff)}
+.basel-avatar{width:122px;height:122px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#eef6ff);border-radius:30px;border:2px solid #dbeafe;overflow:hidden;box-shadow:0 12px 24px rgba(15,23,42,.12);position:relative;isolation:isolate}
+.basel-avatar::after{content:'';position:absolute;inset:auto 12px 10px 12px;height:12px;background:radial-gradient(circle,rgba(15,23,42,.18),transparent 70%);filter:blur(6px);z-index:-1}
+.basel-avatar img{width:100%;height:100%;display:block;object-fit:cover;transform-origin:center bottom;position:relative;z-index:1}
+.basel-assistant.excited .basel-avatar img{animation:baselWave 1.8s ease-in-out infinite}
+.basel-assistant.happy .basel-avatar img{animation:baselNod 2.1s ease-in-out infinite}
+.basel-assistant.supportive .basel-avatar img{animation:baselSway 2.4s ease-in-out infinite}
+.basel-avatar.speaking img{animation:baselTalk 0.45s ease-in-out infinite alternate}
+.basel-glow{position:absolute;inset:8px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75),transparent 42%),radial-gradient(circle at 70% 25%,rgba(191,219,254,.55),transparent 36%);border-radius:24px;pointer-events:none;z-index:2}
+.basel-spark{position:absolute;width:10px;height:10px;border-radius:999px;background:#fbbf24;box-shadow:0 0 0 6px rgba(251,191,36,.18);z-index:4}.basel-spark.s1{top:16px;left:14px;animation:baselSpark 2.6s ease-in-out infinite}.basel-spark.s2{top:16px;right:16px;background:#60a5fa;box-shadow:0 0 0 6px rgba(96,165,250,.18);animation:baselSpark 2.6s ease-in-out .6s infinite}
+.basel-bars{position:absolute;right:10px;bottom:10px;display:flex;align-items:flex-end;gap:3px;background:rgba(15,23,42,.72);padding:6px 7px;border-radius:999px;z-index:5}.basel-bars span{display:block;width:4px;height:10px;border-radius:99px;background:#fff;opacity:.45;animation:baselBars .5s ease-in-out infinite;animation-play-state:paused}.basel-bars span:nth-child(2){height:15px;animation-delay:.08s}.basel-bars span:nth-child(3){height:12px;animation-delay:.16s}.basel-bars span:nth-child(4){height:17px;animation-delay:.24s}.basel-avatar.speaking .basel-bars span{animation-play-state:running;opacity:1}
+.basel-mouth{display:none!important}
+.basel-avatar.speaking{box-shadow:0 0 0 5px rgba(59,130,246,.16),0 14px 26px rgba(15,23,42,.16)}
+.basel-avatar.speaking::before{content:'يتحدث';position:absolute;right:8px;top:8px;z-index:6;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900;box-shadow:0 6px 14px rgba(37,99,235,.22)}
+.basel-talk{min-width:0;position:relative;z-index:2}.basel-name{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1d4ed8,#4338ca);color:#fff;border-radius:999px;padding:7px 14px;font-weight:900;margin-bottom:10px;box-shadow:0 8px 20px rgba(29,78,216,.2)}.basel-message{font-size:22px;line-height:1.95;font-weight:900;color:#172033;margin:0}.basel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.basel-mini-btn{border:0;border-radius:14px;padding:9px 14px;background:#eef6ff;color:#1d4ed8;font-weight:900;cursor:pointer;transition:.2s}.basel-mini-btn:hover{filter:saturate(1.15);transform:translateY(-1px)}
+.basel-home{margin-top:16px}.basel-home .basel-assistant{margin:0}.basel-inline-note{font-size:15px;color:#64748b;font-weight:800;margin-top:5px}
+@keyframes baselWave{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-3px) rotate(1deg) scale(1.01)}50%{transform:translateY(-6px) rotate(-1.4deg) scale(1.02)}75%{transform:translateY(-2px) rotate(1deg) scale(1.01)}}
+@keyframes baselNod{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.02)}}
+@keyframes baselSway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.3deg)}}
+@keyframes baselTalk{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-1px) scale(1.03)}}
+@keyframes baselSpark{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.35);opacity:.45}}
+@keyframes baselBars{0%,100%{transform:scaleY(.65)}50%{transform:scaleY(1.15)}}
+@media(max-width:760px){.basel-assistant{grid-template-columns:88px 1fr;padding:11px;border-radius:22px;gap:12px}.basel-avatar{width:82px;height:82px;border-radius:22px}.basel-message{font-size:17px;line-height:1.8}.basel-name{font-size:14px;padding:5px 10px}.basel-bars{right:6px;bottom:6px;padding:4px 5px}.basel-bars span{width:3px}.basel-mouth{width:20px;height:13px;top:49%}}
+
+</style>
+
+<style id="match_words_layout_fix">
+.match-help{
+  background:#0f172a;
+  border:2px solid #334155;
+  color:#e2e8f0;
+  border-radius:18px;
+  padding:10px 14px;
+  margin:10px 0 12px;
+  text-align:center;
+  font-weight:900;
+}
+.match-title-label{
+  text-align:center;
+  color:#fbbf24;
+  font-weight:900;
+  font-size:18px;
+  margin:8px 0 6px;
+}
+.word-bank{
+  justify-content:center!important;
+  align-items:center!important;
+  background:#111827;
+  border:2px solid #334155;
+  border-radius:22px;
+  padding:12px;
+  margin:10px 0 18px!important;
+  position:relative;
+  z-index:5;
+}
+.word{
+  min-width:120px;
+  background:#1e293b!important;
+  color:#ffffff!important;
+  border-color:#64748b!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+.word.active{
+  background:#f59e0b!important;
+  color:#111827!important;
+  border-color:#fbbf24!important;
+}
+.target-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;
+  gap:18px!important;
+  align-items:stretch;
+}
+.target{
+  min-width:0!important;
+  background:#192033!important;
+  border:3px solid #334155!important;
+  padding:12px!important;
+  gap:12px!important;
+  min-height:0!important;
+  overflow:hidden;
+}
+.target .smallscene{
+  width:100%!important;
+  height:205px!important;
+  min-height:205px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  border-radius:18px!important;
+  background:#eef2ff!important;
+}
+.target .smallscene svg,
+.target .smallscene img{
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
+  object-fit:contain!important;
+}
+.target span{
+  min-height:56px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:22px!important;
+  line-height:1.35!important;
+  background:#ffffff!important;
+  color:#0f172a!important;
+  border:2px solid #cbd5e1!important;
+  border-radius:16px!important;
+  padding:10px!important;
+}
+@media(max-width:760px){
+  .target-grid{grid-template-columns:1fr!important}
+  .target .smallscene{height:180px!important;min-height:180px!important}
+  .word{min-width:90px;font-size:18px!important}
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand"><h1>لُغَتِي خُطْوَةً بِخُطْوَةٍ</h1><p>الوِحْدَةُ الأُولَى: التَّعَامُلُ مَعَ الآخَرِينَ - نُصُوصٌ مُشَكَّلَةٌ وَتَمَارِينُ تَفَاعُلِيَّةٌ</p></div><div class="pill" id="studentPill">طالب جديد</div></header>
+<main id="app" class="card"></main>
+</div>
+<script>
+const PASS_SCORE=95, ERROR_LIMIT_PERCENT=5, KEY='lughati-unit1-intensive-v3';
+const SVG={
+traits:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgTraits" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7fb"/><stop offset="1" stop-color="#eef7ff"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#bgTraits)"/><ellipse cx="300" cy="300" rx="220" ry="34" fill="#d8ecff"/><g><circle cx="190" cy="120" r="44" fill="#ffd7b5"/><path d="M146 115q12-46 44-46q37 0 44 46" fill="#5f432d"/><circle cx="175" cy="122" r="4" fill="#2b2b2b"/><circle cx="205" cy="122" r="4" fill="#2b2b2b"/><path d="M177 140q13 12 26 0" fill="none" stroke="#d16666" stroke-width="4" stroke-linecap="round"/><rect x="150" y="165" width="80" height="92" rx="22" fill="#4f8edc"/></g><g><circle cx="410" cy="120" r="44" fill="#ffd7b5"/><path d="M366 115q12-46 44-46q37 0 44 46" fill="#3f5c4a"/><circle cx="395" cy="122" r="4" fill="#2b2b2b"/><circle cx="425" cy="122" r="4" fill="#2b2b2b"/><path d="M397 140q13 12 26 0" fill="none" stroke="#d16666" stroke-width="4" stroke-linecap="round"/><rect x="370" y="165" width="80" height="92" rx="22" fill="#62c78a"/></g><rect x="232" y="186" width="136" height="30" rx="15" fill="#ffd166"/><circle cx="300" cy="202" r="12" fill="#fff"/><path d="M250 92c16-34 84-34 100 0" fill="none" stroke="#ff83bc" stroke-width="12" stroke-linecap="round"/><text x="300" y="332" text-anchor="middle" font-size="32" font-family="Tahoma" fill="#6d28d9">نتعلم الأخلاق الجميلة معًا</text></svg>`,
+neighbor1:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyN1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff4ff"/><stop offset="1" stop-color="#f4fffb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#skyN1)"/><rect y="245" width="600" height="115" fill="#c8b089"/><rect y="228" width="600" height="30" fill="#8fd37e"/><rect x="365" y="105" width="165" height="135" rx="10" fill="#ffe4b8"/><polygon points="350,118 447,55 545,118" fill="#ee8a6d"/><rect x="430" y="165" width="40" height="75" fill="#916e52"/><rect x="392" y="132" width="34" height="28" rx="4" fill="#bfe6ff"/><rect x="476" y="132" width="34" height="28" rx="4" fill="#bfe6ff"/><circle cx="175" cy="125" r="38" fill="#ffd7b5"/><path d="M138 120q10-42 37-42q33 0 38 42" fill="#604431"/><circle cx="162" cy="127" r="3.5" fill="#222"/><circle cx="188" cy="127" r="3.5" fill="#222"/><path d="M164 143q11 9 22 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="140" y="160" width="70" height="90" rx="18" fill="#2f80ed"/><rect x="220" y="225" width="78" height="26" rx="13" fill="#34c759"/><circle cx="240" cy="252" r="15" fill="#5c5c5c"/><circle cx="278" cy="252" r="15" fill="#5c5c5c"/><circle cx="95" cy="80" r="20" fill="#fff5a8"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#0f766e">كان الطفل يلعب لُعْبَة قرب البيت</text></svg>`,
+neighbor2:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyN2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff4ff"/><stop offset="1" stop-color="#f4fffb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#skyN2)"/><rect y="245" width="600" height="115" fill="#c8b089"/><rect y="228" width="600" height="30" fill="#8fd37e"/><rect x="365" y="105" width="165" height="135" rx="10" fill="#ffe4b8"/><polygon points="350,118 447,55 545,118" fill="#ee8a6d"/><rect x="430" y="165" width="40" height="75" fill="#916e52"/><rect x="392" y="132" width="34" height="28" rx="4" fill="#bfe6ff"/><rect x="476" y="132" width="34" height="28" rx="4" fill="#bfe6ff"/><circle cx="255" cy="236" r="16" fill="#34c759"/><circle cx="255" cy="236" r="8" fill="#1a8f45"/><path d="M145 212 C210 165, 270 160, 335 210" fill="none" stroke="#2f80ed" stroke-width="8" stroke-dasharray="10 9"/><polygon points="329,198 348,212 325,219" fill="#2f80ed"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#0f766e">تحركت اللُّعْبَة حتى وصلت إلى بيت الجَار</text></svg>`,
+neighbor3:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyN3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff4ff"/><stop offset="1" stop-color="#f4fffb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#skyN3)"/><rect y="252" width="600" height="108" fill="#c8b089"/><rect y="234" width="600" height="28" fill="#8fd37e"/><rect x="255" y="95" width="220" height="150" rx="10" fill="#ffe4b8"/><polygon points="242,110 365,52 488,110" fill="#ee8a6d"/><rect x="345" y="160" width="45" height="85" fill="#916e52"/><rect x="285" y="126" width="38" height="30" rx="4" fill="#bfe6ff"/><rect x="406" y="126" width="38" height="30" rx="4" fill="#bfe6ff"/><g><circle cx="168" cy="132" r="36" fill="#ffd7b5"/><path d="M132 127q9-39 36-39q28 0 36 39" fill="#604431"/><circle cx="155" cy="134" r="3.3" fill="#222"/><circle cx="180" cy="134" r="3.3" fill="#222"/><path d="M157 148q10 8 20 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="136" y="165" width="64" height="82" rx="18" fill="#2f80ed"/></g><g><circle cx="365" cy="118" r="38" fill="#ffd7b5"/><path d="M328 114q8-38 37-38q29 0 37 38" fill="#546f48"/><circle cx="352" cy="120" r="3.3" fill="#222"/><circle cx="378" cy="120" r="3.3" fill="#222"/><path d="M354 135q11 8 22 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="332" y="150" width="66" height="94" rx="18" fill="#62c78a"/></g><path d="M214 118q58-42 106 0" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/><text x="266" y="122" text-anchor="middle" font-size="23" font-family="Tahoma" fill="#2563eb">مَنْ فضلك يا جَارِي</text><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#0f766e">طلب الطفل لعبته مَنْ الجَار بأَدَب</text></svg>`,
+neighbor4:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyN4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff4ff"/><stop offset="1" stop-color="#f4fffb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#skyN4)"/><rect y="252" width="600" height="108" fill="#c8b089"/><rect y="234" width="600" height="28" fill="#8fd37e"/><rect x="255" y="95" width="220" height="150" rx="10" fill="#ffe4b8"/><polygon points="242,110 365,52 488,110" fill="#ee8a6d"/><rect x="345" y="160" width="45" height="85" fill="#916e52"/><g><circle cx="168" cy="132" r="36" fill="#ffd7b5"/><path d="M132 127q9-39 36-39q28 0 36 39" fill="#604431"/><circle cx="155" cy="134" r="3.3" fill="#222"/><circle cx="180" cy="134" r="3.3" fill="#222"/><path d="M156 149q11 10 23 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="136" y="165" width="64" height="82" rx="18" fill="#2f80ed"/></g><g><circle cx="365" cy="118" r="38" fill="#ffd7b5"/><path d="M328 114q8-38 37-38q29 0 37 38" fill="#546f48"/><circle cx="352" cy="120" r="3.3" fill="#222"/><circle cx="378" cy="120" r="3.3" fill="#222"/><path d="M354 136q11 9 22 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="332" y="150" width="66" height="94" rx="18" fill="#62c78a"/></g><circle cx="266" cy="236" r="16" fill="#34c759"/><circle cx="266" cy="236" r="8" fill="#1a8f45"/><path d="M70 82q55-42 120 0" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/><text x="130" y="86" text-anchor="middle" font-size="24" font-family="Tahoma" fill="#2563eb">شُكْرًا يا جَارِي</text><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#0f766e">أعاد الجَار اللُّعْبَة وشكره الطفل</text></svg>`,
+plane:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeeff"/><stop offset="1" stop-color="#f8fdff"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#skyP)"/><ellipse cx="300" cy="292" rx="230" ry="30" fill="#d7ebff"/><g opacity=".7"><circle cx="105" cy="80" r="22" fill="#fff"/><circle cx="128" cy="86" r="17" fill="#fff"/><circle cx="90" cy="93" r="15" fill="#fff"/></g><g opacity=".7"><circle cx="466" cy="75" r="20" fill="#fff"/><circle cx="486" cy="81" r="15" fill="#fff"/><circle cx="451" cy="88" r="13" fill="#fff"/></g><path d="M114 205h245q49 0 90-26l73-47q22-14 35 5q11 16-7 29l-70 49q-51 36-120 36H114q-25 0-25-23q0-23 25-23z" fill="#ffffff" stroke="#7aa8d8" stroke-width="6"/><path d="M350 205l42-66h40l-14 46" fill="#edf6ff" stroke="#7aa8d8" stroke-width="5"/><path d="M213 205l-34-55h34l48 55" fill="#edf6ff" stroke="#7aa8d8" stroke-width="5"/><circle cx="186" cy="205" r="8" fill="#7aa8d8"/><circle cx="216" cy="205" r="8" fill="#7aa8d8"/><circle cx="246" cy="205" r="8" fill="#7aa8d8"/><circle cx="276" cy="205" r="8" fill="#7aa8d8"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#1f5ca5">ركب عادل الطَّائِرَة في رحلة جميلة</text></svg>`,
+seat:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cabin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#cabin)"/><rect x="85" y="70" width="430" height="210" rx="28" fill="#ffffff" stroke="#c4def6" stroke-width="6"/><rect x="135" y="96" width="70" height="140" rx="22" fill="#2f80ed"/><rect x="245" y="96" width="70" height="140" rx="22" fill="#2f80ed"/><rect x="355" y="96" width="70" height="140" rx="22" fill="#2f80ed"/><rect x="148" y="112" width="44" height="44" rx="12" fill="#86b9ef"/><rect x="258" y="112" width="44" height="44" rx="12" fill="#86b9ef"/><rect x="368" y="112" width="44" height="44" rx="12" fill="#86b9ef"/><rect x="135" y="215" width="70" height="20" rx="10" fill="#1c5fb5"/><rect x="245" y="215" width="70" height="20" rx="10" fill="#1c5fb5"/><rect x="355" y="215" width="70" height="20" rx="10" fill="#1c5fb5"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#1f5ca5">جلس عادل على المَقْعَد بهدوء</text></svg>`,
+adel:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cab2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#cab2)"/><rect x="80" y="65" width="440" height="220" rx="28" fill="#ffffff" stroke="#c4def6" stroke-width="6"/><rect x="120" y="110" width="78" height="132" rx="22" fill="#2f80ed"/><rect x="238" y="110" width="78" height="132" rx="22" fill="#2f80ed"/><rect x="356" y="110" width="78" height="132" rx="22" fill="#2f80ed"/><circle cx="410" cy="136" r="34" fill="#ffd7b5"/><path d="M377 132q7-35 33-35q27 0 33 35" fill="#5b402f"/><circle cx="398" cy="138" r="3.2" fill="#222"/><circle cx="421" cy="138" r="3.2" fill="#222"/><path d="M399 152q10 8 20 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="380" y="165" width="60" height="76" rx="18" fill="#62c78a"/><circle cx="290" cy="95" r="18" fill="#bfe6ff"/><circle cx="330" cy="100" r="14" fill="#bfe6ff"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#1f5ca5">رأى عادل المُسَافِرين حوله</text></svg>`,
+help:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="helpbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9e8"/><stop offset="1" stop-color="#fffefb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#helpbg)"/><ellipse cx="300" cy="295" rx="215" ry="28" fill="#f4e8c7"/><g><circle cx="188" cy="130" r="36" fill="#ffd7b5"/><path d="M152 125q8-37 36-37q28 0 36 37" fill="#5b402f"/><circle cx="175" cy="132" r="3.2" fill="#222"/><circle cx="200" cy="132" r="3.2" fill="#222"/><path d="M176 146q10 8 20 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="156" y="165" width="64" height="86" rx="18" fill="#2f80ed"/></g><g><circle cx="380" cy="130" r="36" fill="#ffd7b5"/><path d="M344 125q8-37 36-37q28 0 36 37" fill="#597a4f"/><circle cx="367" cy="132" r="3.2" fill="#222"/><circle cx="392" cy="132" r="3.2" fill="#222"/><path d="M368 146q10 8 20 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="348" y="165" width="64" height="86" rx="18" fill="#62c78a"/></g><rect x="232" y="188" width="104" height="18" rx="9" fill="#ffd166"/><path d="M220 98q80-66 160 0" fill="none" stroke="#ff83bc" stroke-width="10" stroke-linecap="round"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#92400e">ساعد عادل مَنْ يحتاج إلى مُسَاعَدَة</text></svg>`,
+schoolbag:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="schoolbg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6ff"/><stop offset="1" stop-color="#fffefb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#schoolbg1)"/><ellipse cx="300" cy="292" rx="180" ry="24" fill="#dceaf7"/><rect x="220" y="88" width="160" height="170" rx="22" fill="#ffd166" stroke="#f7b733" stroke-width="5"/><rect x="246" y="108" width="108" height="88" rx="14" fill="#ffe7a0"/><rect x="252" y="206" width="96" height="28" rx="10" fill="#ff9f1c"/><path d="M250 88q10-36 50-36q40 0 50 36" fill="none" stroke="#b27b15" stroke-width="10" stroke-linecap="round"/><rect x="387" y="125" width="58" height="74" rx="8" fill="#5fc0ff"/><line x1="400" y1="145" x2="432" y2="145" stroke="#fff" stroke-width="4"/><line x1="400" y1="160" x2="425" y2="160" stroke="#fff" stroke-width="4"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#1f5ca5">يجهز الطالب حقيبته قبل المَدْرَسَة</text></svg>`,
+teacher:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="schoolbg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6ff"/><stop offset="1" stop-color="#fffefb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#schoolbg2)"/><rect x="340" y="68" width="182" height="118" rx="18" fill="#d4ebff" stroke="#b7d8f6" stroke-width="4"/><rect x="362" y="92" width="138" height="12" rx="6" fill="#82aedf"/><rect x="362" y="120" width="96" height="12" rx="6" fill="#82aedf"/><circle cx="182" cy="120" r="40" fill="#ffd7b5"/><path d="M142 115q9-40 40-40q31 0 40 40" fill="#604431"/><circle cx="168" cy="122" r="3.3" fill="#222"/><circle cx="196" cy="122" r="3.3" fill="#222"/><path d="M170 138q11 8 22 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="148" y="158" width="68" height="92" rx="18" fill="#2f80ed"/><path d="M236 140q42-40 90 0" fill="none" stroke="#2f80ed" stroke-width="8" stroke-linecap="round"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#1f5ca5">في الصف يستمع الطالب إلى المُعَلِّم</text></svg>`,
+book:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="schoolbg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6ff"/><stop offset="1" stop-color="#fffefb"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#schoolbg3)"/><circle cx="178" cy="122" r="40" fill="#ffd7b5"/><path d="M138 117q9-40 40-40q31 0 40 40" fill="#546f48"/><circle cx="164" cy="124" r="3.3" fill="#222"/><circle cx="192" cy="124" r="3.3" fill="#222"/><path d="M166 140q11 8 22 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="144" y="160" width="68" height="92" rx="18" fill="#62c78a"/><path d="M280 125h65q18 0 30 12q12-12 30-12h65v105h-65q-19 0-30 11q-11-11-30-11h-65z" fill="#ffffff" stroke="#a9caea" stroke-width="5"/><line x1="302" y1="150" x2="342" y2="150" stroke="#7aa8d8" stroke-width="5"/><line x1="302" y1="175" x2="342" y2="175" stroke="#7aa8d8" stroke-width="5"/><line x1="302" y1="200" x2="342" y2="200" stroke="#7aa8d8" stroke-width="5"/><line x1="362" y1="150" x2="438" y2="150" stroke="#7aa8d8" stroke-width="5"/><line x1="362" y1="175" x2="438" y2="175" stroke="#7aa8d8" stroke-width="5"/><line x1="362" y1="200" x2="418" y2="200" stroke="#7aa8d8" stroke-width="5"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#1f5ca5">إذا أخطأ في القِرَاءَة يحاول مرة أخرى</text></svg>`,
+respect:`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="schoolbg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f0ff"/><stop offset="1" stop-color="#fffefe"/></linearGradient></defs><rect width="600" height="360" rx="30" fill="url(#schoolbg4)"/><ellipse cx="300" cy="294" rx="210" ry="28" fill="#e5dbff"/><g><circle cx="198" cy="130" r="38" fill="#ffd7b5"/><path d="M160 126q8-38 38-38q29 0 38 38" fill="#5b402f"/><circle cx="185" cy="132" r="3.2" fill="#222"/><circle cx="210" cy="132" r="3.2" fill="#222"/><path d="M186 147q10 8 20 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="166" y="165" width="64" height="86" rx="18" fill="#2f80ed"/></g><g><circle cx="370" cy="130" r="38" fill="#ffd7b5"/><path d="M332 126q8-38 38-38q29 0 38 38" fill="#546f48"/><circle cx="357" cy="132" r="3.2" fill="#222"/><circle cx="382" cy="132" r="3.2" fill="#222"/><path d="M358 147q10 8 20 0" fill="none" stroke="#cf6b6b" stroke-width="4" stroke-linecap="round"/><rect x="338" y="165" width="64" height="86" rx="18" fill="#62c78a"/></g><path d="M220 98q80-66 160 0" fill="none" stroke="#ff83bc" stroke-width="10" stroke-linecap="round"/><text x="300" y="332" text-anchor="middle" font-size="30" font-family="Tahoma" fill="#6d28d9">يحترم الطالب زملاءه ويتعامل بلطف</text></svg>`
+};
+SVG.nounNames=`<img src="img_ism.png" class="pair-scene-img" alt="اسم">`;
+SVG.verbAction=`<img src="img_fe3l.png" class="pair-scene-img" alt="فعل">`;
+SVG.particleWord=`<img src="img_harf.png" class="pair-scene-img" alt="حرف">`;
+SVG.lineWriting=`<img src="img_satr.webp" class="pair-scene-img" alt="سطر">`;
+SVG.penTool=`<img src="img_qalam.webp" class="pair-scene-img" alt="قلم">`;
+SVG.readingBoy=`<img src="img_reading.webp" class="pair-scene-img" alt="قراءة">`;
+SVG.flagSaudiQuestion=`<img src="img_flag_question_v2.webp" class="pair-scene-img" alt="ما لون علم المملكة العربية السعودية">`;
+SVG.beautifulWriting=`<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="360" rx="30" fill="#fff8f1"/><rect x="60" y="40" width="480" height="280" rx="26" fill="#fff" stroke="#fde68a" stroke-width="5"/><circle cx="300" cy="98" r="30" fill="#ffd7b5"/><path d="M271 95q8-30 29-30q21 0 29 30" fill="#5b4636"/><rect x="262" y="128" width="76" height="62" rx="20" fill="#60a5fa"/><rect x="190" y="176" width="220" height="100" rx="16" fill="#fffefc" stroke="#cbd5e1" stroke-width="4"/><g stroke="#93c5fd" stroke-width="3"><line x1="210" y1="204" x2="390" y2="204"/><line x1="210" y1="234" x2="390" y2="234"/></g><text x="300" y="248" text-anchor="middle" font-size="48" font-family="Tahoma" fill="#1d4ed8">جَمِيل</text><text x="300" y="300" text-anchor="middle" font-size="28" font-family="Tahoma" fill="#0f766e">خَطٌّ عَرَبِيٌّ جَمِيلٌ وَوَاضِحٌ</text></svg>`;
+const lessons=[
+{id:'review',title:'مُرَاجَعَةُ المُكْتَسَبَاتِ السَّابِقَةِ',icon:'📚',skill:'مراجعة لغوية',desc:'تمارين مكثفة قبل الوحدة: حروف، كلمات، جمل، علامات ترقيم.',story:[{v:SVG.book,t:'قَبْلَ أَنْ نَبْدَأَ الوِحْدَةَ، نُرَاجِعُ مَا تَعَلَّمْنَاهُ مِنْ كَلِمَاتٍ وَحُرُوفٍ وَجُمَلٍ.'},{v:SVG.traits,t:'كُلُّ تَمْرِينٍ قَصِيرٍ يُسَاعِدُكَ عَلَى التَّذَكُّرِ خُطْوَةً بِخُطْوَةٍ.'}],games:[
+{type:'complete',title:'أكمل الحرف المَنْاسب',icon:'🔤',sentence:'صديـ _____',answer:'ق',choices:['ق','ة','ه']},
+{type:'complete',title:'تاء مفتوحة أو مربوطة',icon:'🔤',sentence:'كَلِمَــــ _____ جَمِيلَةٌ.',answer:'ة',choices:['ة','ت','ه']},
+{type:'complete',title:'اختر ى أو ي',icon:'✍️',sentence:'يجر _____ الطالب بسرعة.',answer:'ي',choices:['ي','ى','ا']},
+{type:'complete',title:'اسم الإشارة المَنْاسب',icon:'☝️',sentence:'_____ زهرة متفتحة.',answer:'هَذِهِ',choices:['هَذِهِ','هَذَا','هَذَانِ']},
+{type:'tf',title:'صح أو خطأ لغوي',icon:'✅',items:[['كَلِمَةُ الطَّرِيقِ تَبْدَأُ بِال.',true],['كَلِمَةُ عَادِلٍ تَبْدَأُ بِال.',false],['نَضَعُ عَلَامَةَ الاِسْتِفْهَامِ بَعْدَ السُّؤَالِ.',true],['الجُمْلَةُ المُفِيدَةُ لَهَا مَعْنًى كَامِلٌ.',true]]},
+{type:'sequence',title:'رتب الكلمات لتكوين جملة',icon:'🔢',items:['فِي الرَّبِيعِ','تَخْضَرُ','الأَشْجَارُ']},
+{type:'sequence',title:'رتب جملة ثانية',icon:'🔢',items:['اِجْتَمَعَتِ الأُسْرَةُ','لِتَنَاوُلِ','طَعَامِ العَشَاءِ']},
+{type:'match',title:'صنف الكلمة',icon:'🧩',pairs:[['اِسْم',SVG.nounNames],['فِعْل',SVG.verbAction],['حَرْف',SVG.particleWord]]},
+{type:'complete',title:'أداة استفهام',icon:'❓',sentence:'_____ تسافر يا خالد؟',answer:'مَتَى',choices:['مَتَى','مَنْ','هَلْ']},
+{type:'complete',title:'فعل مَنْاسب',icon:'🏃',sentence:'_____ العصفور على الغصن.',answer:'يَقِفُ',choices:['يَقِفُ','كِتَاب','في']},
+{type:'complete',title:'علامة ترقيم',icon:'❓',illustration:SVG.flagSaudiQuestion,sentence:'مَا لَوْنُ عَلَمِ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ _____',answer:'؟',choices:['؟','.','،']},
+{type:'listen',title:'استمع واختر كلمة',icon:'🔊',prompt:'اخْتَرِ الكَلِمَةَ الَّتِي تَسْمَعُهَا: صَادِقٌ',answer:'صَادِق',choices:['صَادِق','طَائِرَة','مدرسة']}
+]},
+{id:'handwriting',title:'أَتَعَلَّمُ فَنَّ الخَطِّ',icon:'✒️',skill:'الكِتَابة والخط',desc:'تمارين تفاعلية عن الكِتَابة على السَطْر واتجاه الحروف.',story:[{v:SVG.book,t:'فِي فَنِّ الخَطِّ نَتَعَلَّمُ أَنْ نَكْتُبَ الكَلِمَاتِ بِوُضُوحٍ وَجَمَالٍ.'},{v:SVG.teacher,t:'نَنْتَبِهُ إِلَى الحُرُوفِ الَّتِي تُكْتَبُ عَلَى السَّطْرِ، وَالحُرُوفِ الَّتِي يَنْزِلُ جُزْءٌ مِنْهَا.'}],games:[
+{type:'tf',title:'صح أو خطأ في الخط',icon:'✅',items:[['أُحَاوِلُ أَنْ تَكُونَ كَلِمَاتِي وَاضِحَةً وَجَمِيلَةً.',true],['أَكْتُبُ الحُرُوفَ بِلَا تَرْتِيبٍ.',false],['السَّطْرُ يُسَاعِدُنِي عَلَى تَنْظِيمِ الكِتَابَةِ.',true]]},
+{type:'complete',title:'مكان الكِتَابة',icon:'✍️',sentence:'أَكْتُبُ الكَلِمَةَ عَلَى _____.',answer:'السَطْر',choices:['السَطْر','البَاب','اللُّعْبَة']},
+{type:'match',title:'اربط الكلمة بالمهارة',icon:'🧩',pairs:[['سَطْر',SVG.lineWriting],['قَلَم',SVG.penTool],['قِرَاءَة',SVG.readingBoy]]},
+{type:'complete',title:'حرف ينزل مَنْه جزء',icon:'🔤',sentence:'حرف _____ ينزل مَنْه جزء أسفل السَطْر.',answer:'م',choices:['م','ا','د']},
+{type:'listen',title:'استمع واختر',icon:'🔊',prompt:'اخْتَرِ الكَلِمَةَ الَّتِي تَسْمَعُهَا: القَلَمُ',answer:'القَلَم',choices:['القَلَم','اللُّعْبَة','الجَار']},
+{type:'complete',title:'جملة خطية',icon:'✍️',sentence:'أَكْتُبُ بِخَطٍّ _____ وَوَاضِحٍ.',answer:'جَمِيلٍ',choices:['جَمِيلٍ','مُزْعِجٍ','غَاضِبٍ'],illustration:SVG.beautifulWriting}
+]},
+{id:'traits',title:'نَشَاطَاتُ التَّهْيِئَةِ',icon:'🤝',skill:'القيم والسلوك',desc:'تمييز الصفات الجميلة وغير المَنْاسبة مَنْ مدخل الوحدة.',story:[{v:SVG.traits,t:'فِي مَدِينَةِ التَّعَامُلِ مَعَ الآخَرِينَ، نَتَعَلَّمُ أَنَّ الصِّفَةَ الجَمِيلَةَ تَجْعَلُنَا مَحْبُوبِينَ.',q:'ابْحَثْ عَنِ الصِّفَاتِ الجَمِيلَةِ مِثْلَ: صَادِقٍ، أَمِينٍ، مُتَعَاوِنٍ.'}],games:[
+{type:'tf',title:'صح أو خطأ',icon:'✅',items:[['الطَّالِبُ المُتَعَاوِنُ يُسَاعِدُ زُمَلَاءَهُ.',true],['الكَذِبُ صِفَةٌ جَمِيلَةٌ.',false],['الأَمِينُ يُحَافِظُ عَلَى الأَشْيَاءِ.',true],['البَخِيلُ صِفَةٌ نُحِبُّهَا.',false],['الكَرِيمُ يُعْطِي وَيُحِبُّ الخَيْرَ.',true],['المُهَذَّبُ يَتَكَلَّمُ بِأَدَبٍ.',true]]},
+{type:'complete',title:'أكمل الجملة',icon:'✍️',sentence:'الطالب _____ يساعد زملاءه.',answer:'المُتَعَاوِن',choices:['المُتَعَاوِن','الكَذَّاب','البَخِيل']},
+{type:'complete',title:'صفة جميلة',icon:'🌟',sentence:'أقول الصدق؛ فأنا طالب _____.',answer:'صَادِق',choices:['صَادِق','ظَالِم','طَمَّاع']},
+{type:'complete',title:'صفة غير مَنْاسبة',icon:'🚫',sentence:'الذي لا يقول الحَقِيقَة يسمى _____.',answer:'كَذَّاب',choices:['كَذَّاب','رَحِيم','أَمِين']},
+{type:'match',title:'صنف الصفات',icon:'🧩',pairs:[['مُتَعَاوِن',SVG.traits],['صَادِق',SVG.traits],['رَحِيم',SVG.traits]]},
+{type:'memory',title:'ذاكرة الصفات',icon:'🧠',pairs:[['كَرِيم','كَرِيم'],['أَمِين','أَمِين'],['مُهَذَّب','مُهَذَّب'],['رَحِيم','رَحِيم']]},
+{type:'listen',title:'استمع واختر',icon:'🔊',prompt:'اخْتَرِ الكَلِمَةَ الَّتِي تَسْمَعُهَا: أَمِينٌ',answer:'أَمِين',choices:['أَمِين','غَاضِب','ظَالِم']},
+{type:'imageChoice',title:'اختر موقف التعاون',icon:'🖼️',question:'أَيُّ مَشْهَدٍ يَدُلُّ عَلَى التَّعَاوُنِ؟',answer:0,options:[{label:'تَعَاوُن',v:SVG.traits},{label:'طَائِرَة',v:SVG.plane},{label:'حَقِيبَة',v:SVG.schoolbag}]}
+]},
+{id:'neighbor',title:'نَصُّ الاِسْتِمَاعِ: شُكْرًا يَا جَارِي',icon:'🏘️',skill:'الاستماع والفهم',desc:'تمارين مكثفة على قصة الجَار وتسلسل الأحداث والأسئلة.',story:[{v:SVG.neighbor1,t:'كَانَ الطِّفْلُ يَلْعَبُ لُعْبَةً قُرْبَ البَيْتِ وَهُوَ سَعِيدٌ.'},{v:SVG.neighbor2,t:'تَحَرَّكَتِ اللُّعْبَةُ حَتَّى وَصَلَتْ إِلَى بَيْتِ الجَارِ.'},{v:SVG.neighbor3,t:'طَرَقَ الطِّفْلُ البَابَ وَطَلَبَ لُعْبَتَهُ بِأَدَبٍ: مِنْ فَضْلِكَ يَا جَارِي.'},{v:SVG.neighbor4,t:'أَعَادَ الجَارُ اللُّعْبَةَ، فَقَالَ الطِّفْلُ: شُكْرًا يَا جَارِي.'}],games:[
+{type:'imageChoice',title:'اختر الصورة الصحيحة',icon:'🖼️',question:'اخْتَرْ صُورَةَ الطِّفْلِ وَهُوَ يَلْعَبُ لُعْبَةً.',answer:0,options:[{label:'يَلْعَبُ لُعْبَةً',v:SVG.neighbor1},{label:'في الطَّائِرَة',v:SVG.adel},{label:'حَقِيبَة المَدْرَسَة',v:SVG.schoolbag}]},
+{type:'imageChoice',title:'أَيْنَ وصلت اللُّعْبَة؟',icon:'🏠',question:'اختر صورة بيت الجَار.',answer:0,options:[{label:'بَيْتُ الجَارِ',v:SVG.neighbor2},{label:'داخل الطَّائِرَة',v:SVG.plane},{label:'الفَصْلُ',v:SVG.teacher}]},
+{type:'sequence',title:'رتب أحداث القصة',icon:'🔢',items:['كَانَ الطِّفْلُ يَلْعَبُ لُعْبَةً','وَصَلَتِ اللُّعْبَةُ إِلَى بَيْتِ الجَارِ','طَلَبَ الطِّفْلُ لُعْبَتَهُ بِأَدَبٍ','قَالَ الطِّفْلُ: شُكْرًا يَا جَارِي']},
+{type:'match',title:'اربط الكلمة بالصورة',icon:'🧩',pairs:[['لُعْبَة',SVG.neighbor1],['جَار',SVG.neighbor3],['شُكْرًا',SVG.neighbor4]]},
+{type:'memory',title:'لُعْبَة الذاكرة',icon:'🧠',pairs:[['لُعْبَة','لُعْبَة'],['جَار','جَار'],['شُكْرًا','شُكْرًا'],['أَدَب','أَدَب']]},
+{type:'tf',title:'صح أو خطأ',icon:'✅',items:[['طَلَبَ الطِّفْلُ لُعْبَتَهُ بِأَدَبٍ.',true],['قَالَ الطِّفْلُ لِجَارِهِ كَلَامًا سَيِّئًا.',false],['شَكَرَ الطِّفْلُ جَارَهُ فِي نِهَايَةِ القِصَّةِ.',true],['الجَارُ رَفَضَ مُسَاعَدَةَ الطِّفْلِ دَائِمًا.',false]]},
+{type:'complete',title:'أكمل العبارة',icon:'✍️',sentence:'قال الطفل لجَاره: _____ يا جَارِي.',answer:'شُكْرًا',choices:['شُكْرًا','ابتعد','لا']},
+{type:'complete',title:'أداة سؤال: كَيْفَ؟',icon:'❓',sentence:'_____ طلب الطفل لعبته؟ بأَدَب.',answer:'كَيْفَ',choices:['كَيْفَ','مَنْ','أَيْنَ']},
+{type:'complete',title:'أداة سؤال: أَيْنَ؟',icon:'❓',sentence:'_____ وصلت اللُّعْبَة؟ إلى بيت الجَار.',answer:'أَيْنَ',choices:['أَيْنَ','لِمَاذَا','كَيْفَ']},
+{type:'listen',title:'استمع واختر',icon:'🔊',prompt:'اخْتَرْ مَا قَالَهُ الطِّفْلُ لِلْجَارِ: شُكْرًا يَا جَارِي',answer:'شُكْرًا يا جَارِي',choices:['شُكْرًا يا جَارِي','اذهب بعيدًا','أريد طعامًا']}
+]},
+{id:'chant',title:'النَّشِيدُ: آدَابُ الحَدِيثِ',icon:'🎵',skill:'القِرَاءَة والقيم',desc:'تمارين على آداب الحديث: لا أرفع صوتي، لا أُقَاطِع، وأحسن الكلام.',story:[{v:SVG.teacher,t:'فِي النَّشِيدِ نَتَعَلَّمُ آدَابَ الحَدِيثِ مَعَ الآخَرِينَ.'},{v:SVG.respect,t:'أَتَحَدَّثُ بِأَدَبٍ، لَا أَرْفَعُ صَوْتِي، وَلَا أُقَاطِعُ مَنْ يَتَكَلَّمُ.'}],games:[
+{type:'complete',title:'أكمل مَنْ النشيد',icon:'🎵',sentence:'لا أرفع صوتي في _____.',answer:'المَجْلِس',choices:['المَجْلِس','اللُّعْبَة','الشارع']},
+{type:'complete',title:'أَدَب الحديث',icon:'🗣️',sentence:'لا _____ أحدًا إذا كان يتكلم.',answer:'أُقَاطِع',choices:['أُقَاطِع','أساعد','أشكر']},
+{type:'tf',title:'صح أو خطأ في آداب الحديث',icon:'✅',items:[['أَسْتَمِعُ لِمَنْ يَتَحَدَّثُ.',true],['أُقَاطِعُ المُتَحَدِّثَ كَثِيرًا.',false],['أُحْسِنُ حِينَ أَقُولُ كَلَامًا طَيِّبًا.',true],['رَفْعُ الصَّوْتِ دَائِمًا مِنَ الأَدَبِ.',false]]},
+{type:'match',title:'اربط السلوك بالمعنى',icon:'🧩',pairs:[['أَسْتَمِع',SVG.teacher],['لا أُقَاطِع',SVG.respect],['كلام لطيف',SVG.traits]]},
+{type:'listen',title:'استمع واختر',icon:'🔊',prompt:'اخْتَرِ العِبَارَةَ الَّتِي تَسْمَعُهَا: لَا أُقَاطِعُ مَنْ يَتَكَلَّمُ',answer:'لا أُقَاطِع مَنْ يتكلم',choices:['لا أُقَاطِع مَنْ يتكلم','أرمي الكِتَاب','ألعب في الطريق']},
+{type:'complete',title:'أكمل السلوك',icon:'✍️',sentence:'عندما يتحدث غيري، أنا _____.',answer:'أَسْتَمِع',choices:['أَسْتَمِع','أُقَاطِع','أصرخ']},
+{type:'memory',title:'ذاكرة آداب الحديث',icon:'🧠',pairs:[['أَسْتَمِع','أَسْتَمِع'],['أَدَب','أَدَب'],['لا أُقَاطِع','لا أُقَاطِع']]}
+]},
+{id:'adel',title:'الدَّرْسُ الأَوَّلُ: عَادِلٌ فِي الطَّائِرَةِ',icon:'✈️',skill:'المفردات والفهم',desc:'تمارين مكثفة على المفردات والأحداث والقيم في درس عادل.',story:[{v:SVG.plane,t:'رَكِبَ عَادِلٌ الطَّائِرَةَ فِي رِحْلَةٍ جَمِيلَةٍ.'},{v:SVG.seat,t:'جَلَسَ عَادِلٌ عَلَى المَقْعَدِ بِهُدُوءٍ.'},{v:SVG.adel,t:'رَأَى عَادِلٌ المُسَافِرِينَ حَوْلَهُ.'},{v:SVG.help,t:'سَاعَدَ عَادِلٌ مَنْ يَحْتَاجُ إِلَى مُسَاعَدَةٍ، فَكَانَ مُهَذَّبًا.'}],games:[
+{type:'imageChoice',title:'اختر الصورة الصحيحة',icon:'🖼️',question:'اخْتَرْ صُورَةَ الطَّائِرَةِ.',answer:0,options:[{label:'الطَّائِرَة',v:SVG.plane},{label:'المَقْعَد',v:SVG.seat},{label:'المَدْرَسَة',v:SVG.schoolbag}]},
+{type:'imageChoice',title:'اختر المَقْعَد',icon:'💺',question:'أَيْنَ يَجْلِسُ المُسَافِرُ؟',answer:0,options:[{label:'المَقْعَد',v:SVG.seat},{label:'بيت الجَار',v:SVG.neighbor3},{label:'حَقِيبَة',v:SVG.schoolbag}]},
+{type:'match',title:'اربط الكلمة بالصورة',icon:'🧩',pairs:[['الطَّائِرَة',SVG.plane],['المَقْعَد',SVG.seat],['المُسَاعَدَة',SVG.help]]},
+{type:'sequence',title:'رتب أحداث الدرس',icon:'🔢',items:['رَكِبَ عَادِلٌ الطَّائِرَةَ','جَلَسَ عَلَى المَقْعَدِ','رَأَى مَنْ يَحْتَاجُ إِلَى مُسَاعَدَةٍ','سَاعَدَ عَادِلٌ غَيْرَهُ']},
+{type:'complete',title:'أكمل الجملة',icon:'✍️',sentence:'كَانَ عَادِلٌ فِي _____.',answer:'الطَّائِرَةِ',choices:['الطَّائِرَةِ','الحَدِيقَةِ','السُّوقِ']},
+{type:'complete',title:'المَقْعَد',icon:'💺',sentence:'المَقْعَدُ مَكَانُ _____.',answer:'الجُلُوسِ',choices:['الجُلُوسِ','الجَرْيِ','الأَكْلِ']},
+{type:'tf',title:'صح أو خطأ',icon:'✅',items:[['عَادِلٌ يُسَاعِدُ الآخَرِينَ.',true],['الطَّائِرَةُ تَسِيرُ فِي البَحْرِ.',false],['المَقْعَدُ مَكَانٌ لِلْجُلُوسِ.',true],['المُسَافِرُونَ يَصْعَدُونَ إِلَى الطَّائِرَةِ.',true]]},
+{type:'complete',title:'أداة سؤال: أَيْنَ؟',icon:'❓',sentence:'_____ كان عادل؟ في الطَّائِرَة.',answer:'أَيْنَ',choices:['أَيْنَ','مَتَى','مَنْ']},
+{type:'complete',title:'أداة سؤال: لِمَاذَا؟',icon:'❓',sentence:'_____ ساعد عادل غيره؟ لأنه مُهَذَّب.',answer:'لِمَاذَا',choices:['لِمَاذَا','أَيْنَ','هَلْ']},
+{type:'listen',title:'استمع واختر',icon:'🔊',prompt:'اخْتَرِ الكَلِمَةَ الَّتِي تَسْمَعُهَا: المَقْعَدُ',answer:'المَقْعَد',choices:['المَقْعَد','المَدْرَسَة','اللُّعْبَة']},
+{type:'memory',title:'ذاكرة مفردات عادل',icon:'🧠',pairs:[['طَائِرَة','طَائِرَة'],['مَقْعَد','مَقْعَد'],['مُسَاعَدَة','مُسَاعَدَة'],['مُسَافِر','مُسَافِر']]}
+]},
+{id:'school',title:'الدَّرْسُ الثَّانِي: عَامٌ دِرَاسِيٌّ جَدِيدٌ',icon:'🏫',skill:'السلوك المدرسي',desc:'تمارين عن الاستعداد للمدرسة وآداب الصف والقِرَاءَة.',story:[{v:SVG.schoolbag,t:'فِي بِدَايَةِ العَامِ الدِّرَاسِيِّ، يُجَهِّزُ الطَّالِبُ حَقِيبَتَهُ.'},{v:SVG.teacher,t:'فِي الصَّفِّ يَسْتَمِعُ الطَّالِبُ إِلَى المُعَلِّمِ بِاهْتِمَامٍ.'},{v:SVG.book,t:'إِذَا أَخْطَأَ فِي القِرَاءَةِ، يُحَاوِلُ مَرَّةً أُخْرَى.'},{v:SVG.respect,t:'وَيَحْتَرِمُ زُمَلَاءَهُ وَيَتَعَامَلُ مَعَهُمْ بِلُطْفٍ.'}],games:[
+{type:'imageChoice',title:'اختر الحَقِيبَة',icon:'🎒',question:'مَاذَا يُجَهِّزُ الطَّالِبُ لِلْمَدْرَسَةِ؟',answer:0,options:[{label:'الحَقِيبَة',v:SVG.schoolbag},{label:'الطَّائِرَة',v:SVG.plane},{label:'اللُّعْبَة',v:SVG.neighbor1}]},
+{type:'complete',title:'السلوك الصحيح',icon:'👂',sentence:'في الصف أنا _____ إلى المُعَلِّم.',answer:'أَسْتَمِع',choices:['أَسْتَمِع','أُقَاطِع','أصرخ']},
+{type:'complete',title:'المحاولة',icon:'📖',sentence:'إذا أخطأت في القِرَاءَة، _____.',answer:'أُحَاوِلُ مَرَّةً أُخْرَى',choices:['أُحَاوِلُ مَرَّةً أُخْرَى','أَتْرُكُ الدَّرْسَ','أَغْضَبُ']},
+{type:'tf',title:'صح أو خطأ',icon:'✅',items:[['أُجَهِّزُ حَقِيبَتِي قَبْلَ المَدْرَسَةِ.',true],['أُقَاطِعُ المُعَلِّمَ أَثْنَاءَ الشَّرْحِ.',false],['أَحْتَرِمُ زُمَلَائِي فِي الصَّفِّ.',true],['إِذَا أَخْطَأْتُ لَا أُحَاوِلُ مَرَّةً أُخْرَى.',false]]},
+{type:'match',title:'اربط السلوك بالصورة',icon:'🧩',pairs:[['حَقِيبَة',SVG.schoolbag],['مُعَلِّم',SVG.teacher],['قِرَاءَة',SVG.book]]},
+{type:'sequence',title:'رتب يوم الطالب',icon:'🔢',items:['أُجَهِّزُ حَقِيبَتِي','أَذْهَبُ إِلَى المَدْرَسَةِ','أَسْتَمِعُ إِلَى المُعَلِّمِ','أُحَاوِلُ القِرَاءَةَ مِنْ جَدِيدٍ']},
+{type:'listen',title:'استمع واختر',icon:'🔊',prompt:'اخْتَرِ الكَلِمَةَ الَّتِي تَسْمَعُهَا: أَسْتَمِعُ لِلْمُعَلِّمِ',answer:'أَسْتَمِع للمُعَلِّم',choices:['أَسْتَمِع للمُعَلِّم','ألعب وقت الشرح','أنسى حقيبتي']},
+{type:'memory',title:'لُعْبَة الذاكرة',icon:'🧠',pairs:[['حَقِيبَة','حَقِيبَة'],['مُعَلِّم','مُعَلِّم'],['كِتَاب','كِتَاب'],['صف','صف']]},
+{type:'complete',title:'اِحْتِرَام الزملاء',icon:'🤝',sentence:'أَتَعَامَلُ مَعَ زُمَلَائِي بِـ _____.',answer:'اِحْتِرَامٍ',choices:['اِحْتِرَامٍ','إِزْعَاجٍ','غَضَبٍ']}
+]},
+{id:'unitTest',title:'نَمُوذَجُ اخْتِبَارِ الوِحْدَةِ',icon:'📝',skill:'اختبار قصير',desc:'اختبار تفاعلي يحاكي أسئلة الاختيار والإكمال والفهم.',story:[{v:SVG.book,t:'هَذَا اخْتِبَارٌ قَصِيرٌ يَجْمَعُ أَهَمَّ مَهَارَاتِ الوِحْدَةِ الأُولَى.'},{v:SVG.teacher,t:'اقْرَأِ السُّؤَالَ، وَاسْتَمِعْ عِنْدَ الحَاجَةِ، ثُمَّ اخْتَرِ الإِجَابَةَ.'}],games:[
+{type:'tf',title:'اختبار صح أو خطأ',icon:'✅',items:[['الأَدَبُ صِفَةٌ جَمِيلَةٌ.',true],['أَقُولُ لِجَارِي: شُكْرًا.',true],['أُزْعِجُ زُمَلَائِي فِي الصَّفِّ.',false],['عَادِلٌ كَانَ فِي الطَّائِرَةِ.',true],['الكَذِبُ مِنَ الصِّفَاتِ الجَمِيلَةِ.',false]]},
+{type:'complete',title:'اختبار إكمال',icon:'✍️',sentence:'كَانَ عَادِلٌ فِي _____.',answer:'الطَّائِرَةِ',choices:['الطَّائِرَةِ','السُّوقِ','المَلْعَبِ']},
+{type:'complete',title:'اختبار مفردات',icon:'💺',sentence:'المَقْعَدُ مَكَانُ _____.',answer:'الجُلُوسِ',choices:['الجُلُوس','الركض','النوم']},
+{type:'complete',title:'اختبار قيم',icon:'🤝',sentence:'الطالب _____ يساعد زملاءه.',answer:'المُتَعَاوِن',choices:['المُتَعَاوِن','البَخِيل','الكَذَّاب']},
+{type:'listen',title:'اختبار استماع',icon:'🔊',prompt:'اخْتَرِ العِبَارَةَ الصَّحِيحَةَ: شُكْرًا يَا جَارِي',answer:'شُكْرًا يا جَارِي',choices:['شُكْرًا يا جَارِي','لا أريد','أُقَاطِع المُعَلِّم']},
+{type:'imageChoice',title:'اختبار صور',icon:'🖼️',question:'اختر صورة اِحْتِرَام الزملاء.',answer:0,options:[{label:'اِحْتِرَام الزملاء',v:SVG.respect},{label:'طَائِرَة',v:SVG.plane},{label:'لُعْبَة',v:SVG.neighbor1}]},
+{type:'sequence',title:'اختبار ترتيب',icon:'🔢',items:['أَسْتَمِعُ لِلْقِصَّةِ','أُجِيبُ عَنِ السُّؤَالِ','أُرَاجِعُ خَطَئِي','أُحَاوِلُ مَرَّةً أُخْرَى']},
+{type:'match',title:'اختبار ربط',icon:'🧩',pairs:[['جَار',SVG.neighbor3],['طَائِرَة',SVG.plane],['مُعَلِّم',SVG.teacher]]}
+]},
+{id:'final',title:'التَّقْوِيمُ التَّجْمِيعِيُّ',icon:'🏆',skill:'تقويم شامل',desc:'تقويم شامل بعد تكثيف تدريبات الوحدة الأولى.',final:true,story:[{v:SVG.traits,t:'أَحْسَنْتَ يَا بَطَلُ، وَصَلْتَ إِلَى التَّقْوِيمِ التَّجْمِيعِيِّ لِلْوِحْدَةِ الأُولَى.'},{v:SVG.respect,t:'تَذَكَّرْ: أَتَعَامَلُ مَعَ الآخَرِينَ بِأَدَبٍ وَاحْتِرَامٍ.'}],games:[
+{type:'tf',title:'تقويم القيم',icon:'✅',items:[['التَّعَاوُنُ صِفَةٌ جَمِيلَةٌ.',true],['لَا أَشْكُرُ مَنْ يُسَاعِدُنِي.',false],['أَسْتَمِعُ لِلْمُتَحَدِّثِ وَلَا أُقَاطِعُهُ.',true],['اِحْتِرَامُ الآخَرِينَ مِنَ السُّلُوكِ الحَسَنِ.',true]]},
+{type:'complete',title:'تقويم المفردات',icon:'✍️',sentence:'رَكِبَ عَادِلٌ _____.',answer:'الطَّائِرَةَ',choices:['الطَّائِرَةَ','البَابَ','الكُرَةَ']},
+{type:'complete',title:'تقويم الاستماع',icon:'🏘️',sentence:'قال الطفل: شُكْرًا يا _____.',answer:'جَارِي',choices:['جَارِي','كِتَابي','قَلَمي']},
+{type:'complete',title:'تقويم السلوك المدرسي',icon:'🏫',sentence:'في الصف _____ للمُعَلِّم.',answer:'أَسْتَمِع',choices:['أَسْتَمِع','أُقَاطِع','أزعج']},
+{type:'complete',title:'تقويم لغوي',icon:'❓',sentence:'_____ كان عادل؟ في الطَّائِرَة.',answer:'أَيْنَ',choices:['أَيْنَ','مَنْ','ماذا']},
+{type:'imageChoice',title:'تقويم الصور',icon:'🖼️',question:'اختر المشهد الذي يدل على المُسَاعَدَة.',answer:0,options:[{label:'مُسَاعَدَة',v:SVG.help},{label:'حَقِيبَة',v:SVG.schoolbag},{label:'لُعْبَة',v:SVG.neighbor1}]},
+{type:'sequence',title:'تقويم ترتيب الأحداث',icon:'🔢',items:['أشاهد القصة','أَسْتَمِع جيدًا','أحل التمرين','أراجع وأحاول مَنْ جديد']},
+{type:'match',title:'تقويم الربط',icon:'🧩',pairs:[['أَدَب',SVG.traits],['مُسَاعَدَة',SVG.help],['مدرسة',SVG.teacher]]},
+{type:'memory',title:'تقويم الذاكرة',icon:'🧠',pairs:[['أَمِين','أَمِين'],['جَار','جَار'],['طَائِرَة','طَائِرَة'],['مُعَلِّم','مُعَلِّم']]},
+{type:'listen',title:'تقويم استمع واختر',icon:'🔊',prompt:'اخْتَرِ الكَلِمَةَ الَّتِي تَسْمَعُهَا: اِحْتِرَامٌ',answer:'اِحْتِرَامٍ',choices:['اِحْتِرَامٍ','إِزْعَاجٍ','غَضَبٍ']}
+]}
+];
+
+function imgScene(src, cls='lesson-scene-img'){return `<img src="${src}" class="${cls}" alt="مشهد تعليمي">`}
+function illustrationBlock(src){return src?`<div class="scene question-illustration">${imgScene(src)}</div>`:''}
+const GENERATED_LESSON_IMAGES={"review": ["assets/scenes/L01_01.png", "assets/scenes/L01_02.webp", "assets/scenes/L01_03.webp", "assets/scenes/L01_04.webp", "assets/scenes/L01_05.webp", "assets/scenes/L01_06.webp", "assets/scenes/L01_07.webp", "assets/scenes/L01_08.webp", "assets/scenes/L01_09.webp", "assets/scenes/L01_10.webp", "assets/scenes/L01_11.webp", "assets/scenes/L01_12.webp", "assets/scenes/L01_13.webp", "assets/scenes/L01_14.webp"], "handwriting": ["assets/scenes/L02_01.webp", "assets/scenes/L02_02.webp", "assets/scenes/L02_03.webp", "assets/scenes/L02_04.webp", "assets/scenes/L02_05.webp", "assets/scenes/L02_06.webp", "assets/scenes/L02_07.webp", "assets/scenes/L02_08.webp"], "traits": ["assets/scenes/L03_01.webp", "assets/scenes/L03_02.webp", "assets/scenes/L03_03.webp", "assets/scenes/L03_04.webp", "assets/scenes/L03_05.webp", "assets/scenes/L03_06.webp", "assets/scenes/L03_07.webp", "assets/scenes/L03_08.webp", "assets/scenes/L03_09.webp", "assets/scenes/L03_10.webp"], "neighbor": ["assets/scenes/L04_01.webp", "assets/scenes/L04_02.webp", "assets/scenes/L04_03.webp", "assets/scenes/L04_04.webp", "assets/scenes/L04_05.webp", "assets/scenes/L04_06.webp", "assets/scenes/L04_07.webp", "assets/scenes/L04_08.webp", "assets/scenes/L04_09.webp", "assets/scenes/L04_10.webp", "assets/scenes/L04_11.webp", "assets/scenes/L04_12.webp", "assets/scenes/L04_13.webp", "assets/scenes/L04_14.webp"], "chant": ["assets/scenes/L05_01.webp", "assets/scenes/L05_02.webp", "assets/scenes/L05_03.webp", "assets/scenes/L05_04.webp", "assets/scenes/L05_05.webp", "assets/scenes/L05_06.webp", "assets/scenes/L05_07.webp", "assets/scenes/L05_08.webp", "assets/scenes/L05_09.webp"], "adel": ["assets/scenes/L06_01.webp", "assets/scenes/L06_02.webp", "assets/scenes/L06_03.webp", "assets/scenes/L06_04.webp", "assets/scenes/L06_05.webp", "assets/scenes/L06_06.webp", "assets/scenes/L06_07.webp", "assets/scenes/L06_08.webp", "assets/scenes/L06_09.webp", "assets/scenes/L06_10.webp", "assets/scenes/L06_11.webp", "assets/scenes/L06_12.webp", "assets/scenes/L06_13.webp", "assets/scenes/L06_14.webp", "assets/scenes/L06_15.webp"], "school": ["assets/scenes/L07_01.webp", "assets/scenes/L07_02.webp", "assets/scenes/L07_03.webp", "assets/scenes/L07_04.webp", "assets/scenes/L07_05.webp", "assets/scenes/L07_06.webp", "assets/scenes/L07_07.webp", "assets/scenes/L07_08.webp", "assets/scenes/L07_09.webp", "assets/scenes/L07_10.webp", "assets/scenes/L07_11.webp", "assets/scenes/L07_12.webp", "assets/scenes/L07_13.webp"], "unitTest": ["assets/scenes/L08_01.webp", "assets/scenes/L08_02.webp", "assets/scenes/L08_03.webp", "assets/scenes/L08_04.webp", "assets/scenes/L08_05.webp", "assets/scenes/L08_06.webp", "assets/scenes/L08_07.webp", "assets/scenes/L08_08.webp", "assets/scenes/L08_09.webp", "assets/scenes/L08_10.webp"], "final": ["assets/scenes/L09_01.webp", "assets/scenes/L09_02.webp", "assets/scenes/L09_03.webp", "assets/scenes/L09_04.webp", "assets/scenes/L09_05.webp", "assets/scenes/L09_06.webp", "assets/scenes/L09_07.webp", "assets/scenes/L09_08.webp", "assets/scenes/L09_09.webp", "assets/scenes/L09_10.webp", "assets/scenes/L09_11.webp", "assets/scenes/L09_12.webp"]};
+function applyGeneratedImages(){
+  const orderedIds=['review','handwriting','traits','neighbor','chant','adel','school','unitTest','final'];
+  orderedIds.forEach(id=>{
+    const l=lessons.find(x=>x.id===id); const imgs=GENERATED_LESSON_IMAGES[id]||[];
+    if(!l || !imgs.length) return;
+    const needed=(l.story?.length||0)+(l.games?.length||0);
+    let ptr=imgs.length>needed?1:0;
+    l.coverImage=imgs[0];
+    (l.story||[]).forEach(s=>{ if(imgs[ptr]) s.v=imgScene(imgs[ptr++]); });
+    (l.games||[]).forEach(g=>{ if(imgs[ptr]) g.illustration=imgs[ptr++]; });
+  });
+}
+applyGeneratedImages();
+
+function setOptionScene(game, optionIndex, src){ if(game && game.options && game.options[optionIndex]) game.options[optionIndex].v = imgScene(src); }
+function setPairScene(game, pairIndex, src){ if(game && game.pairs && game.pairs[pairIndex]) game.pairs[pairIndex][1] = imgScene(src,'pair-scene-img'); }
+function enhanceLessonVisuals(){
+  const byId=id=>lessons.find(l=>l.id===id);
+  const review=byId('review');
+  if(review && review.games[3]) review.games[3].illustration='assets/scenes/L01_06_fixed.png';
+
+  const traits=byId('traits');
+  if(traits){
+    setOptionScene(traits.games[9],0, GENERATED_LESSON_IMAGES.traits[0]);
+    setOptionScene(traits.games[9],1, GENERATED_LESSON_IMAGES.adel[0]);
+    setOptionScene(traits.games[9],2, GENERATED_LESSON_IMAGES.school[0]);
+  }
+
+  const neighbor=byId('neighbor');
+  if(neighbor){
+    setOptionScene(neighbor.games[0],0, GENERATED_LESSON_IMAGES.neighbor[0]);
+    setOptionScene(neighbor.games[0],1, GENERATED_LESSON_IMAGES.adel[0]);
+    setOptionScene(neighbor.games[0],2, GENERATED_LESSON_IMAGES.school[0]);
+    setOptionScene(neighbor.games[1],0, GENERATED_LESSON_IMAGES.neighbor[1]);
+    setOptionScene(neighbor.games[1],1, GENERATED_LESSON_IMAGES.adel[0]);
+    setOptionScene(neighbor.games[1],2, GENERATED_LESSON_IMAGES.school[1]);
+  }
+
+  const adel=byId('adel');
+  if(adel){
+    setOptionScene(adel.games[0],0, GENERATED_LESSON_IMAGES.adel[0]);
+    setOptionScene(adel.games[0],1, GENERATED_LESSON_IMAGES.adel[1]);
+    setOptionScene(adel.games[0],2, GENERATED_LESSON_IMAGES.school[0]);
+    setOptionScene(adel.games[1],0, GENERATED_LESSON_IMAGES.adel[1]);
+    setOptionScene(adel.games[1],1, GENERATED_LESSON_IMAGES.neighbor[2]);
+    setOptionScene(adel.games[1],2, GENERATED_LESSON_IMAGES.school[0]);
+  }
+
+  const school=byId('school');
+  if(school){
+    setOptionScene(school.games[0],0, GENERATED_LESSON_IMAGES.school[0]);
+    setOptionScene(school.games[0],1, GENERATED_LESSON_IMAGES.adel[0]);
+    setOptionScene(school.games[0],2, GENERATED_LESSON_IMAGES.neighbor[0]);
+  }
+
+  const unitTest=byId('unitTest');
+  if(unitTest){
+    setOptionScene(unitTest.games[5],0, GENERATED_LESSON_IMAGES.school[3]);
+    setOptionScene(unitTest.games[5],1, GENERATED_LESSON_IMAGES.adel[0]);
+    setOptionScene(unitTest.games[5],2, GENERATED_LESSON_IMAGES.neighbor[0]);
+  }
+
+  const finalL=byId('final');
+  if(finalL){
+    setOptionScene(finalL.games[5],0, GENERATED_LESSON_IMAGES.adel[3]);
+    setOptionScene(finalL.games[5],1, GENERATED_LESSON_IMAGES.school[0]);
+    setOptionScene(finalL.games[5],2, GENERATED_LESSON_IMAGES.neighbor[0]);
+  }
+
+  // Upgrade match-game images to realistic Adobe-style scenes
+  if(review){
+    setPairScene(review.games[7],0, GENERATED_LESSON_IMAGES.review[0]);
+    setPairScene(review.games[7],1, GENERATED_LESSON_IMAGES.school[1]);
+    setPairScene(review.games[7],2, GENERATED_LESSON_IMAGES.traits[0]);
+  }
+  const handwriting=byId('handwriting');
+  if(handwriting){
+    setPairScene(handwriting.games[2],0, GENERATED_LESSON_IMAGES.review[0]);
+    setPairScene(handwriting.games[2],1, GENERATED_LESSON_IMAGES.school[0]);
+    setPairScene(handwriting.games[2],2, GENERATED_LESSON_IMAGES.review[1]);
+  }
+  if(traits){
+    setPairScene(traits.games[4],0, GENERATED_LESSON_IMAGES.traits[0]);
+    setPairScene(traits.games[4],1, GENERATED_LESSON_IMAGES.traits[1]);
+    setPairScene(traits.games[4],2, GENERATED_LESSON_IMAGES.traits[2]);
+  }
+  if(neighbor){
+    setPairScene(neighbor.games[3],0, GENERATED_LESSON_IMAGES.neighbor[0]);
+    setPairScene(neighbor.games[3],1, GENERATED_LESSON_IMAGES.neighbor[2]);
+    setPairScene(neighbor.games[3],2, GENERATED_LESSON_IMAGES.neighbor[3]);
+  }
+  const chant=byId('chant');
+  if(chant){
+    setPairScene(chant.games[3],0, GENERATED_LESSON_IMAGES.school[1]);
+    setPairScene(chant.games[3],1, GENERATED_LESSON_IMAGES.traits[3]);
+    setPairScene(chant.games[3],2, GENERATED_LESSON_IMAGES.traits[0]);
+  }
+  if(adel){
+    setPairScene(adel.games[2],0, GENERATED_LESSON_IMAGES.adel[0]);
+    setPairScene(adel.games[2],1, GENERATED_LESSON_IMAGES.adel[1]);
+    setPairScene(adel.games[2],2, GENERATED_LESSON_IMAGES.adel[3]);
+  }
+  if(school){
+    setPairScene(school.games[4],0, GENERATED_LESSON_IMAGES.school[0]);
+    setPairScene(school.games[4],1, GENERATED_LESSON_IMAGES.school[1]);
+    setPairScene(school.games[4],2, GENERATED_LESSON_IMAGES.review[0]);
+  }
+  if(unitTest){
+    setPairScene(unitTest.games[2],0, GENERATED_LESSON_IMAGES.neighbor[2]);
+    setPairScene(unitTest.games[2],1, GENERATED_LESSON_IMAGES.adel[0]);
+    setPairScene(unitTest.games[2],2, GENERATED_LESSON_IMAGES.school[1]);
+  }
+  if(finalL){
+    setPairScene(finalL.games[7],0, GENERATED_LESSON_IMAGES.traits[0]);
+    setPairScene(finalL.games[7],1, GENERATED_LESSON_IMAGES.adel[3]);
+    setPairScene(finalL.games[7],2, GENERATED_LESSON_IMAGES.school[1]);
+  }
+}
+enhanceLessonVisuals();
+
+
+let state=load(), lesson=null, storyIndex=0, gameIndex=-1, gameScore=0, totalQ=0, current=null, selected=null, selectedWord=null, seq=[];
+
+let baselMode='excited';
+let baselMessage='مرحبًا يا بطل، أنا باسل، سأساعدك خطوة بخطوة.';
+const BASEL_PHRASES={
+  start:['مرحبًا يا بطل، هيا نبدأ النشاط!','استعد، سنتعلم معًا خطوة بخطوة.','شاهد القصة أولًا، ثم نحل التمارين معًا.'],
+  story:['انظر إلى الصورة جيدًا، ثم استمع للجملة.','ركز في أحداث القصة، فهي ستساعدك في الإجابة.','اقرأ بهدوء، وأنا معك يا بطل.'],
+  game:['اقرأ السؤال جيدًا، ثم اختر الإجابة المناسبة.','خذ وقتك، وفكر قبل أن تضغط على الإجابة.','هيا نلعب ونتعلم معًا.'],
+  happy:['أحسنت يا بطل! إجابتك صحيحة.','رائع جدًا، أنت تتقدم بشكل جميل.','ممتاز! واصل بهذا التركيز.','عمل جميل، أنا فخور بك.'],
+  supportive:['لا بأس يا بطل، حاول مرة أخرى.','اقتربت من الإجابة، فكر بهدوء.','شاهد المثال ثم أعد المحاولة.','أنا معك، لنحاول خطوة بخطوة.'],
+  memory:['في لعبة الذاكرة لا تُحسب محاولات فتح البطاقات خطأ. ابحث بهدوء عن الأزواج المتشابهة.'],
+  finish:['رائع! أنهيت النشاط بنجاح.','أحسنت، انتقلت خطوة جميلة في التعلم.']
+};
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+const BASEL_AVATARS={excited:'basel_excited.png',happy:'basel_happy.png',supportive:'basel_supportive.png'};
+let baselIsSpeaking=false;
+let baselMouthTimer=null;
+const BASEL_MOUTH_FRAMES=['mouth-open1','mouth-open2','mouth-round','mouth-wide','mouth-open1','mouth-closed'];
+function baselAvatar(mode='excited'){
+  const src = BASEL_AVATARS[mode] || BASEL_AVATARS.excited;
+  return `<div class="basel-avatar ${baselIsSpeaking?'speaking':''}"><img src="${src}" alt="باسل"/><div class="basel-glow"></div><span class="basel-spark s1"></span><span class="basel-spark s2"></span><div class="basel-bars"><span></span><span></span><span></span><span></span></div></div>`;
+}
+function baselBox(){return `<div id="baselBox" class="basel-assistant ${baselMode}">${baselAvatar(baselMode)}<div class="basel-talk"><div class="basel-name">🧒 باسل</div><p class="basel-message">${esc(baselMessage)}</p><div class="basel-actions"><button class="basel-mini-btn" onclick="baselSpeak('${safeSpeak(baselMessage)}')">🔊 استمع لباسل</button><button class="basel-mini-btn" onclick="stopSpeech()">⏹ إيقاف</button></div><div class="basel-inline-note">باسل الآن شخصية كرتونية حديثة تتحرك وتتحدث بدون تشويه للوجه.</div></div></div>`}
+function refreshBaselBox(){let b=document.getElementById('baselBox');if(b){b.outerHTML=baselBox();}}
+function baselSet(mode,msg){baselMode=mode;baselMessage=msg;refreshBaselBox();}
+function setBaselSpeaking(flag){baselIsSpeaking=flag;const avatar=document.querySelector('#baselBox .basel-avatar');if(avatar){avatar.classList.toggle('speaking',flag);}}
+function startBaselLipSync(){
+  // تم تعطيل الفم المنفصل لأنه قد يتشوه حسب حجم الصورة.
+  // يتم الآن استخدام حركة آمنة للصورة كاملة أثناء الكلام.
+}
+function stopBaselLipSync(){
+  clearInterval(mouthTimer);
+  mouthTimer=null;
+}
+function baselSpeak(txt){speak(txt,true);}
+function baselGameMessage(g){if(!g)return pick(BASEL_PHRASES.game); if(g.type==='memory')return BASEL_PHRASES.memory[0]; if(g.type==='listen')return 'اضغط زر الاستماع أولًا، ثم اختر الإجابة الصحيحة.'; if(g.type==='match')return 'اختر الكلمة، ثم ضعها تحت الصورة المناسبة.'; if(g.type==='sequence')return 'رتب الخطوات من البداية إلى النهاية بهدوء.'; return pick(BASEL_PHRASES.game)}
+function baselFeedback(type,msg){if(type==='good')return pick(BASEL_PHRASES.happy); if(String(msg||'').includes('اختر'))return 'اختر إجابة أولًا يا بطل، ثم اضغط تحقق.'; return pick(BASEL_PHRASES.supportive)}
+let lastAutoBaselKey='';
+function autoBasel(key,delay=320){
+  if(!key || lastAutoBaselKey===key) return;
+  lastAutoBaselKey = key;
+  pendingBaselMessage = baselMessage || '';
+
+  // المتصفحات تمنع التشغيل التلقائي للصوت قبل أول ضغطة من المستخدم.
+  // لذلك لا نحاول تشغيل باسل تلقائيًا إلا بعد تفعيل الصوت مرة واحدة.
+  if(!soundUnlocked){
+    showSoundStatus('اضغط زر تفعيل/اختبار الصوت مرة واحدة، وبعدها تعمل تعليمات باسل وأزرار الاستماع داخل الدروس.', 'warn');
+    return;
+  }
+
+  setTimeout(()=>{
+    try{ baselSpeak(baselMessage); }catch(e){ console.warn(e); }
+  }, delay);
+}
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{studentName:'طالب جديد',unlocked:['review'],completed:{},reports:{}}}catch{return{studentName:'طالب جديد',unlocked:['review'],completed:{},reports:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));pill()}
+function pill(){document.getElementById('studentPill').textContent=state.studentName||'طالب جديد'}
+function app(){return document.getElementById('app')}
+function showHome(){baselSet('excited','مرحبًا يا بطل، أنا باسل. سأقرأ معك وأشجعك في كل نشاط.');app().innerHTML=`<section class="hero"><div><div class="mascot">🦉</div><h2>مرحباً يا بطل!</h2><p>سنتعلم الوحدة الأولى مَنْ خلال مشاهد كرتونية شبه حقيقية وألعاب قصيرة خطوة بخطوة. إذا كثرت الأخطاء، نرجع للقصة ونسمعها مرة أخرى. تحتوي هَذِهِ النسخة على إصلاح مباشر للصوت؛ اضغط زر تفعيل/اختبار الصوت أولًا؛ لأن المتصفح يمنع الصوت التلقائي عند فتح الصفحة. بعد التفعيل تعمل أزرار الاستماع وتعليمات باسل داخل الدروس.</p><div class="basel-home">${baselBox()}</div><label><b>اسم الطالب</b></label><input id="name" class="input" placeholder="اكتب اسم الطالب هنا" value="${state.studentName==='طالب جديد'?'':esc(state.studentName)}"><div class="btnrow"><button class="btn warning" onclick="testSound()">🔊 تفعيل الصوت أولًا</button><button class="btn primary" onclick="start()">ابدأ التعلم</button><button class="btn ghost" onclick="resetAll()">مسح التقدم</button></div></div><div class="visual-stack"><div class="bubble">📖<span>مشاهد كرتونية شبه حقيقية</span></div><div class="bubble">🎮<span>ألعاب تعليمية</span></div><div class="bubble">🎙️<span>صوت مباشر</span></div></div></section>`;autoBasel('home')}
+function start(){soundUnlocked=true;try{if('speechSynthesis' in window)speechSynthesis.resume()}catch(e){};state.studentName=document.getElementById('name').value.trim()||'طالب جديد';save();showMap()}
+function resetAll(){if(confirm('مسح تقدم الطالب؟')){localStorage.removeItem(KEY);state=load();pill();showHome()}}
+function showMap(){baselSet('excited','اختر المرحلة المناسبة يا بطل. كل مرحلة تبدأ بقصة، ثم ألعاب قصيرة، وأنا سأعطيك التعليمات تلقائيًا.');app().innerHTML=`<section><div class="maphead"><div><h2 class="screen-title">خريطة الوحدة</h2><p class="helper">كل مرحلة تبدأ بقصة، ثم مركز ألعاب. يجب أن تكون الأخطاء 5% أو أقل للانتقال.</p></div><button class="btn ghost" onclick="showReport()">تقرير المُعَلِّم</button></div><div class="basel-home" style="margin-bottom:18px">${baselBox()}</div><div class="stage-grid">${lessons.map((l,i)=>{let un=state.unlocked.includes(l.id),r=state.completed[l.id];return `<article class="stage-card ${un?'':'locked'}"><div><div class="icon">${un?l.icon:'🔒'}</div>${l.coverImage?`<div class="stage-thumb">${imgScene(l.coverImage,'stage-thumb-img')}</div>`:''}<h3>${i+1}. ${l.title}</h3><p>${l.desc}</p><span class="badge">${l.skill}</span></div><div><div class="stars">${r?'★'.repeat(r.stars)+'☆'.repeat(3-r.stars):'☆☆☆'}</div><button class="btn ${un?'primary':'ghost'}" ${un?'':'disabled'} onclick="openLesson('${l.id}')">${r?'إعادة المرحلة':'ابدأ المرحلة'}</button></div></article>`}).join('')}</div></section>`;autoBasel('map')}
+function openLesson(id){lesson=lessons.find(x=>x.id===id);storyIndex=0;gameIndex=-1;gameScore=0;totalQ=0;renderStory()}
+function shell(title,progress,body,actions=''){app().innerHTML=`<section><div class="stagehead"><button class="btn ghost" onclick="showMap()">رجوع للخريطة</button><div class="progress"><b>${title}</b><div class="bar"><span style="width:${progress}%"></span></div></div></div>${baselBox()}${body}<div id="feedback" class="feedback hidden"></div><div class="btnrow" style="margin-top:18px">${actions}</div></section>`;autoBasel(title+'|'+progress+'|'+baselMessage)}
+function renderStory(){baselSet('excited',storyIndex===0?`مرحبًا يا بطل، أنا باسل. سنبدأ الآن ${lesson.title}.`:pick(BASEL_PHRASES.story));let s=lesson.story[storyIndex];let body=`<div class="scene">${s.v}</div><p class="lesson-text">${s.t}</p><div class="note-box">استمع وشاهد الصورة، ثم اضغط التالي. هَذِهِ القصة تساعدك في حل الألعاب.</div>`;let actions=`<button class="btn primary" onclick="speak('${safeSpeak(s.t)}')">🔊 استمع للقصة</button><button class="btn ghost" onclick="stopSpeech()">⏹ إيقاف الصوت</button><button class="btn success" onclick="nextStory()">${storyIndex<lesson.story.length-1?'التالي':'ابدأ الألعاب'}</button>`;shell(`القصة المصورة: ${lesson.title}`,Math.round(((storyIndex+1)/lesson.story.length)*35),body,actions)}
+function nextStory(){if(storyIndex<lesson.story.length-1){storyIndex++;renderStory()}else showGameMenu()}
+function showGameMenu(){baselSet('excited','اختر اللعبة التالية يا بطل، وسأبقى معك خطوة بخطوة.');let donePct = lesson.games.length? Math.round((Math.max(gameIndex,0)/lesson.games.length)*100):0; let body=`${lesson.coverImage?`<div class="scene">${imgScene(lesson.coverImage)}</div>`:''}<h2 class="screen-title">مركز الألعاب التعليمية</h2><p class="helper">اختر اللُّعْبَة التالية. كل لُعْبَة قصيرة ومبنية على القصة التي شاهدتها.</p><div class="game-menu">${lesson.games.map((g,i)=>`<button class="game-card" onclick="startGame(${i})" ${i>gameIndex+1?'disabled':''}><div class="gicon">${i<gameIndex+1?'✅':g.icon}</div><h3>${g.title}</h3><p>${gameDesc(g.type)}</p></button>`).join('')}</div><div class="note-box" style="margin-top:18px">النقاط الحالية: ${gameScore} مَنْ ${totalQ}. عند نهاية الألعاب إذا كانت الأخطاء أكثر مَنْ 5% ستعود للقصة مرة أخرى.</div>`;let actions=`<button class="btn ghost" onclick="storyIndex=0;renderStory()">إعادة مشاهدة القصة</button>`; if(gameIndex>=lesson.games.length-1) actions+=`<button class="btn success" onclick="finishLesson()">إنهاء المرحلة</button>`;shell(`الألعاب: ${lesson.title}`,35+Math.round(donePct*.55),body,actions)}
+function gameDesc(t){return {imageChoice:'اختر الصورة المَنْاسبة للسؤال.',match:'اربط الكلمة بالصورة.',sequence:'رتب الأحداث بالترتيب الصحيح.',memory:'افتح البطاقات المتشابهة.',tf:'اختر صح أو خطأ.',listen:'استمع ثم اختر الإجابة.',complete:'اختر الكلمة الناقصة.'}[t]||''}
+function startGame(i){gameIndex=i;current=lesson.games[i];selected=null;selectedWord=null;baselSet('excited',baselGameMessage(current));if(current.type==='imageChoice')renderImageChoice();if(current.type==='match')renderMatch();if(current.type==='sequence')renderSequence();if(current.type==='memory')renderMemory();if(current.type==='tf')renderTF();if(current.type==='listen')renderListen();if(current.type==='complete')renderComplete()}
+function ensureArabicQuestionMark(txt){txt=String(txt||'').trim();if(!txt)return txt;txt=txt.replace(/[?.]$/,'');return /[؟!]$/.test(txt)?txt:txt+'؟'}
+function renderImageChoice(){let body=`<h2>${current.icon} ${current.title}</h2>${illustrationBlock(current.illustration)}<p class="question">${ensureArabicQuestionMark(current.question)}</p><div class="options">${current.options.map((o,i)=>`<button class="option" onclick="choose(${i},this)"><div class="scene" style="min-height:130px;margin:0 0 8px">${o.v}</div>${o.label}</button>`).join('')}</div>`;shell(current.title,45,body,`<button class="btn primary" onclick="checkSingle(${current.answer})">تحقق</button><button class="btn ghost" onclick="showGameMenu()">رجوع للألعاب</button>`)}
+function choose(i,el){selected=i;document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+function checkSingle(ans){if(selected===null)return fb('bad','اختر إجابة أولاً يا بطل.');totalQ++;if(selected===ans){gameScore++;mark(true,'أحسنت! إجابة صحيحة ⭐')}else mark(false,'الإجابة غير صحيحة. سنراجع القصة إذا احتجت.')}
+function mark(ok,msg){document.querySelectorAll('.option').forEach((b,i)=>{if(current.answer!==undefined&&i===current.answer)b.classList.add('correct'); if(i===selected&&!ok)b.classList.add('wrong')});fb(ok?'good':'bad',msg);setTimeout(showGameMenu,850)}
+function normalizeArabicAnswer(t){return String(t||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ـ/g,'').replace(/\s+/g,'').trim()}
+function findAnswerIndex(){let exact=current.choices.indexOf(current.answer);if(exact>=0)return exact;let wanted=normalizeArabicAnswer(current.answer);let idx=current.choices.findIndex(c=>normalizeArabicAnswer(c)===wanted);if(idx>=0)return idx;idx=current.choices.findIndex(c=>normalizeArabicAnswer(c).includes(wanted)||wanted.includes(normalizeArabicAnswer(c)));return idx>=0?idx:0}
+function renderComplete(){let body=`<h2>${current.icon} ${current.title}</h2>${illustrationBlock(current.illustration)}<p class="question">${current.sentence.replace('_____', '_____')}</p><div class="options">${current.choices.map((c,i)=>`<button class="option" onclick="choose(${i},this)">${c}</button>`).join('')}</div>`;current.answerIndex=findAnswerIndex();shell(current.title,45,body,`<button class="btn primary" onclick="checkSingle(${current.answerIndex})">تحقق</button><button class="btn ghost" onclick="showGameMenu()">رجوع للألعاب</button>`)}
+function renderListen(){let body=`<h2>${current.icon} ${current.title}</h2>${current.illustration?illustrationBlock(current.illustration):`<div class="scene">${SVG.traits}</div>`}<p class="question">اضغط استمع، ثم اختر الإجابة الصحيحة.</p><div class="options">${current.choices.map((c,i)=>`<button class="option" onclick="choose(${i},this)">${c}</button>`).join('')}</div>`;current.answerIndex=findAnswerIndex();shell(current.title,45,body,`<button class="btn warning" onclick="speak('${safeSpeak(current.prompt)}')">🔊 استمع</button><button class="btn ghost" onclick="stopSpeech()">⏹ إيقاف الصوت</button><button class="btn primary" onclick="checkSingle(${current.answerIndex})">تحقق</button><button class="btn ghost" onclick="showGameMenu()">رجوع</button>`)}
+function renderTF(){let idx=0,score=0;function draw(){let item=current.items[idx];let body=`<h2>${current.icon} ${current.title}</h2>${illustrationBlock(current.illustration)}<p class="question">${item[0]}</p><div class="options"><button class="option" onclick="ansTF(true,this)">صح ✅</button><button class="option" onclick="ansTF(false,this)">خطأ ❌</button></div>`;shell(`${current.title} ${idx+1}/${current.items.length}`,45,body,`<button class="btn ghost" onclick="showGameMenu()">رجوع</button>`)}window.ansTF=(val,el)=>{totalQ++;let ok=val===current.items[idx][1];if(ok)gameScore++;el.classList.add(ok?'correct':'wrong');fb(ok?'good': 'bad',ok?'ممتاز!':'إجابة غير صحيحة.');setTimeout(()=>{idx++; if(idx<current.items.length)draw();else showGameMenu()},700)};draw()}
+function normalizeMatchPairs(){
+  if(!current || current.type!=='match')return;
+  if(current.title && current.title.includes('صنف الكلمة')){
+    current.pairs=[['اِسْم',SVG.nounNames],['فِعْل',SVG.verbAction],['حَرْف',SVG.particleWord]];
+  }
+  if(current.title && current.title.includes('اربط الكلمة بالمهارة')){
+    current.pairs=[['سَطْر',SVG.lineWriting],['قَلَم',SVG.penTool],['قِرَاءَة',SVG.readingBoy]];
+  }
+}
+function renderMatch(){
+  normalizeMatchPairs();
+  let pairs=[...current.pairs];
+  let body=`<h2>${current.icon} ${current.title}</h2>${illustrationBlock(current.illustration)}<p class="question">اضغط على الكلمة أولًا، ثم اضغط على الصورة المناسبة.</p><div class="match-help">الكلمات هنا في الأعلى، والصور في الأسفل. اختر الكلمة ثم اختر الصورة التي تدل عليها.</div><div class="match-title-label">الكلمات</div><div class="word-bank">${pairs.map((p,i)=>`<button class="word" id="w${i}" onclick="selectWord(${i})">${p[0]}</button>`).join('')}</div><div class="match-title-label">الصور</div><div class="target-grid">${pairs.map((p,i)=>`<button class="target" onclick="placeWord(${i})"><div class="smallscene">${p[1]}</div><span id="t${i}">ضع الكلمة هنا</span></button>`).join('')}</div>`;
+  shell(current.title,45,body,`<button class="btn primary" onclick="checkMatch()">تحقق</button><button class="btn ghost" onclick="showGameMenu()">رجوع</button>`)
+}
+function selectWord(i){selectedWord=i;document.querySelectorAll('.word').forEach(x=>x.classList.remove('active'));document.getElementById('w'+i).classList.add('active')}
+function placeWord(i){if(selectedWord===null)return;document.getElementById('t'+i).textContent=current.pairs[selectedWord][0];document.getElementById('t'+i).dataset.word=selectedWord;document.getElementById('w'+selectedWord).disabled=true;selectedWord=null;document.querySelectorAll('.word').forEach(x=>x.classList.remove('active'))}
+function checkMatch(){let ok=0;for(let i=0;i<current.pairs.length;i++){totalQ++;let span=document.getElementById('t'+i);if(Number(span.dataset.word)===i){ok++;gameScore++;span.closest('.target').style.borderColor='var(--green)'}else span.closest('.target').style.borderColor='var(--red)'}fb(ok===current.pairs.length?'good':'bad',`حصلت على ${ok} مَنْ ${current.pairs.length}`);setTimeout(showGameMenu,900)}
+function renderSequence(){seq=[...current.items].sort(()=>Math.random()-0.5);drawSeq()}
+function drawSeq(){let body=`<h2>${current.icon} ${current.title}</h2>${illustrationBlock(current.illustration)}<p class="question">رتب الأحداث مَنْ الأول إلى الأخير.</p><div class="sequence">${seq.map((x,i)=>`<div class="seq-item"><span class="num">${i+1}</span><b>${x}</b><span><button class="mini-btn" onclick="moveSeq(${i},-1)">↑</button><button class="mini-btn" onclick="moveSeq(${i},1)">↓</button></span></div>`).join('')}</div>`;shell(current.title,45,body,`<button class="btn primary" onclick="checkSeq()">تحقق</button><button class="btn ghost" onclick="showGameMenu()">رجوع</button>`)}
+function moveSeq(i,d){let j=i+d;if(j<0||j>=seq.length)return;[seq[i],seq[j]]=[seq[j],seq[i]];drawSeq()}
+function checkSeq(){let ok=0;for(let i=0;i<current.items.length;i++){totalQ++;if(seq[i]===current.items[i]){ok++;gameScore++}}fb(ok===current.items.length?'good':'bad',`الترتيب الصحيح: ${ok} مَنْ ${current.items.length}`);setTimeout(showGameMenu,900)}
+function renderMemory(){let cards=current.pairs.flatMap((p,i)=>[{txt:p[0],id:i},{txt:p[1],id:i}]).sort(()=>Math.random()-0.5),open=[],matched=0,tries=0;function draw(){let body=`<h2>${current.icon} ${current.title}</h2>${illustrationBlock(current.illustration)}<p class="question">افتح بطاقتين متشابهتين.</p><div class="note-box" style="margin-bottom:14px">عدد محاولات فتح البطاقات لا يُحسب خطأ. الهدف هو العثور على الأزواج الصحيحة فقط.</div><div class="memory-grid">${cards.map((c,i)=>`<button class="memory-card ${c.open?'open':''} ${c.match?'matched':''}" onclick="flip(${i})">${c.open||c.match?c.txt:'؟'}</button>`).join('')}</div>`;shell(current.title,45,body,`<button class="btn ghost" onclick="showGameMenu()">رجوع</button>`)}window.flip=(i)=>{if(cards[i].open||cards[i].match||open.length===2)return;cards[i].open=true;open.push(i);draw();if(open.length===2){tries++;let [a,b]=open;if(cards[a].id===cards[b].id){cards[a].match=cards[b].match=true;matched++;gameScore++;totalQ++;open=[];if(matched===current.pairs.length){fb('good','ممتاز! وجدت كل البطاقات.');setTimeout(showGameMenu,900)}}else{setTimeout(()=>{cards[a].open=cards[b].open=false;open=[];draw()},650)}}};draw()}
+function finishLesson(){let score=totalQ?Math.round((gameScore/totalQ)*100):100;let errors=100-score;if(errors>ERROR_LIMIT_PERCENT){baselSet('supportive','لا بأس يا بطل، سنراجع القصة مرة أخرى ثم نحاول بهدوء.');let body=`<div class="scene">${lesson.story[0].v}</div><h2 class="screen-title">نحتاج نرجع للقصة يا بطل</h2><p class="lesson-text">نسبة الأخطاء ${errors}%، وهي أكثر مَنْ 5%. سنشاهد القصة ونستمع لها مرة أخرى ثم نحاول.</p><div class="note-box">هَذَا ليس فشلاً، هَذَا تدريب إضافي يساعد الطالب بطيء التعلم يتعلم خطوة بخطوة.</div>`;shell('تدريب علاجي',70,body,`<button class="btn primary" onclick="restartAfterRemedial()">🔊 شاهد واستمع مَنْ جديد</button>`);return}baselSet('happy','رائع يا بطل! أنهيت المرحلة بنجاح.');completeLesson(score)}
+function restartAfterRemedial(){storyIndex=0;gameIndex=-1;gameScore=0;totalQ=0;renderStory()}
+function completeLesson(score){let stars=score>=98?3:score>=95?2:1;state.completed[lesson.id]={score,stars,date:new Date().toLocaleDateString('ar-SA')};state.reports[lesson.id]={title:lesson.title,score,stars,totalQ,gameScore};let idx=lessons.findIndex(x=>x.id===lesson.id),next=lessons[idx+1];if(next&&!state.unlocked.includes(next.id))state.unlocked.push(next.id);save();let body=`<div class="scene">${lesson.final?SVG.traits:lesson.story[lesson.story.length-1].v}</div><h2 class="screen-title">أحسنت يا بطل! 🎉</h2><p class="lesson-text">نتيجتك: ${score}%</p><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p class="helper">يمكنك الآن الانتقال للمرحلة التالية.</p>`;shell('إنجاز المرحلة',100,body,`<button class="btn success" onclick="showMap()">العودة للخريطة</button>`)}
+function showReport(){baselSet('happy','هذا تقريرك يا بطل. انظر إلى تقدمك الجميل، وإذا احتجت سنعيد التدريب خطوة بخطوة.');let reps=Object.values(state.reports);let avg=reps.length?Math.round(reps.reduce((a,b)=>a+b.score,0)/reps.length):0;app().innerHTML=`<section class="report"><div class="basel-home" style="margin-bottom:18px">${baselBox()}</div><h2 class="screen-title">تقرير المُعَلِّم</h2><p><b>اسم الطالب:</b> ${esc(state.studentName)}</p><p><b>الوحدة:</b> التَّعَامُلُ مَعَ الآخَرِينَ</p><p><b>متوسط الإنجاز:</b> ${avg}%</p><p><b>التوصية:</b> ${avg>=95?'ينتقل الطالب للأنشطة التالية.':'يعاد عرض القصة المصورة والتدريب الصوتي حتى يتحقق الإتقان.'}</p><table class="table"><thead><tr><th>المرحلة</th><th>الدرجة</th><th>النجوم</th></tr></thead><tbody>${lessons.map(l=>{let r=state.reports[l.id];return `<tr><td>${l.title}</td><td>${r?r.score+'%':'لم تنجز'}</td><td>${r?'★'.repeat(r.stars)+'☆'.repeat(3-r.stars):'—'}</td></tr>`}).join('')}</tbody></table><div class="btnrow" style="margin-top:18px"><button class="btn ghost" onclick="showMap()">رجوع</button><button class="btn primary" onclick="window.print()">طباعة / حفظ PDF</button></div></section>`;autoBasel('report')}
+function fb(type,msg){baselSet(type==='good'?'happy':'supportive',baselFeedback(type,msg));let f=document.getElementById('feedback');f.className='feedback '+(type==='good'?'good':'bad');f.textContent=msg}
+/* نظام الصوت:
+   - تحاول النسخة تشغيل ملفات MP3 الطبيعية من مجلد audio أولاً.
+   - إذا لم تجد الملف، تستخدم صوت المتصفح العربي مؤقتًا حتى لا يختفي الصوت.
+*/
+let selectedArabicVoice = null;
+let currentAudioPlayer = null;
+let soundUnlocked = false;
+let pendingBaselMessage = "";
+let lastSoundError = "";
+window.VOICE_MAP = {
+  "يتحدث": "audio/voice_fddc4aea.mp3",
+  "قبل أن نبدأ الوحدة، نراجع ما تعلمناه من كلمات وحروف وجمل.": "audio/voice_dba54c1d.mp3",
+  "كل تمرين قصير يساعدك على التذكر خطوة بخطوة.": "audio/voice_fe16721a.mp3",
+  "اختر الكلمة التي تسمعها، صادق": "audio/voice_5ca689ee.mp3",
+  "في فن الخط نتعلم أن نكتب الكلمات بوضوح وجمال.": "audio/voice_398c126c.mp3",
+  "ننتبه إلى الحروف التي تكتب على السطر، والحروف التي ينزل جزء منها.": "audio/voice_41ac1717.mp3",
+  "اختر الكلمة التي تسمعها، القلم": "audio/voice_53fab5d9.mp3",
+  "في مدينة التعامل مع الآخرين، نتعلم أن الصفة الجميلة تجعلنا محبوبين.": "audio/voice_dc9ba54d.mp3",
+  "اختر الكلمة التي تسمعها، أمين": "audio/voice_b2988003.mp3",
+  "كان الطفل يلعب لعبة قرب البيت وهو سعيد.": "audio/voice_9c1158a1.mp3",
+  "تحركت اللعبة حتى وصلت إلى بيت الجار.": "audio/voice_f5799e81.mp3",
+  "طرق الطفل الباب وطلب لعبته بأدب، من فضلك يا جاري.": "audio/voice_ebef0feb.mp3",
+  "أعاد الجار اللعبة، فقال الطفل، شكرا يا جاري.": "audio/voice_da46d57c.mp3",
+  "اختر ما قاله الطفل للجار، شكرا يا جاري": "audio/voice_ffeb9d28.mp3",
+  "في النشيد نتعلم آداب الحديث مع الآخرين.": "audio/voice_b3a0e012.mp3",
+  "أتحدث بأدب، لا أرفع صوتي، ولا أقاطع من يتكلم.": "audio/voice_3caf2ae7.mp3",
+  "اختر العبارة التي تسمعها، لا أقاطع من يتكلم": "audio/voice_4be157a6.mp3",
+  "ركب عادل الطائرة في رحلة جميلة.": "audio/voice_25a56d05.mp3",
+  "جلس عادل على المقعد بهدوء.": "audio/voice_8c675394.mp3",
+  "رأى عادل المسافرين حوله.": "audio/voice_b8e65eeb.mp3",
+  "ساعد عادل من يحتاج إلى مساعدة، فكان مهذبا.": "audio/voice_345a6951.mp3",
+  "اختر الكلمة التي تسمعها، المقعد": "audio/voice_7262466f.mp3",
+  "في بداية العام الدراسي، يجهز الطالب حقيبته.": "audio/voice_daf7e11e.mp3",
+  "في الصف يستمع الطالب إلى المعلم باهتمام.": "audio/voice_57716f62.mp3",
+  "إذا أخطأ في القراءة، يحاول مرة أخرى.": "audio/voice_f8e2772.mp3",
+  "ويحترم زملاءه ويتعامل معهم بلطف.": "audio/voice_ea5bbe79.mp3",
+  "اختر الكلمة التي تسمعها، أستمع للمعلم": "audio/voice_1075a430.mp3",
+  "هذا اختبار قصير يجمع أهم مهارات الوحدة الأولى.": "audio/voice_f50536fb.mp3",
+  "اقرأ السؤال، واستمع عند الحاجة، ثم اختر الإجابة.": "audio/voice_6b72ad7d.mp3",
+  "اختر العبارة الصحيحة، شكرا يا جاري": "audio/voice_510df915.mp3",
+  "أحسنت يا بطل، وصلت إلى التقويم التجميعي للوحدة الأولى.": "audio/voice_63caa474.mp3",
+  "تذكر، أتعامل مع الآخرين بأدب واحترام.": "audio/voice_6c366ac2.mp3",
+  "اختر الكلمة التي تسمعها، احترام": "audio/voice_1d024782.mp3",
+  "صدي فراغ": "audio/voice_4bb81a28.mp3",
+  "كلم فراغ جميلة.": "audio/voice_95f0543e.mp3",
+  "يجر فراغ الطالب بسرعة.": "audio/voice_ec424932.mp3",
+  "فراغ زهرة متفتحة.": "audio/voice_12da9607.mp3",
+  "فراغ تسافر يا خالد؟": "audio/voice_88485f14.mp3",
+  "فراغ العصفور على الغصن.": "audio/voice_12fe389.mp3",
+  "ما لون علم المملكة العربية السعودية فراغ": "audio/voice_9339f94c.mp3",
+  "أكتب الكلمة على فراغ .": "audio/voice_e222879e.mp3",
+  "حرف فراغ ينزل منه جزء أسفل السطر.": "audio/voice_4d761ff3.mp3",
+  "أكتب بخط فراغ وواضح.": "audio/voice_f57acdb9.mp3",
+  "الطالب فراغ يساعد زملاءه.": "audio/voice_23b117a5.mp3",
+  "أقول الصدق؛ فأنا طالب فراغ .": "audio/voice_ca2f756c.mp3",
+  "الذي لا يقول الحقيقة يسمى فراغ .": "audio/voice_18bdc55a.mp3",
+  "قال الطفل لجاره، فراغ يا جاري.": "audio/voice_3b5bfbc0.mp3",
+  "فراغ طلب الطفل لعبته؟ بأدب.": "audio/voice_b15bf769.mp3",
+  "فراغ وصلت اللعبة؟ إلى بيت الجار.": "audio/voice_4ccf8cb8.mp3",
+  "لا أرفع صوتي في فراغ .": "audio/voice_d783647b.mp3",
+  "لا فراغ أحدا إذا كان يتكلم.": "audio/voice_17f33a47.mp3",
+  "عندما يتحدث غيري، أنا فراغ .": "audio/voice_2a044ebe.mp3",
+  "كان عادل في فراغ .": "audio/voice_9b4b4bfe.mp3",
+  "المقعد مكان فراغ .": "audio/voice_67dd0167.mp3",
+  "فراغ كان عادل؟ في الطائرة.": "audio/voice_edce88fc.mp3",
+  "فراغ ساعد عادل غيره؟ لأنه مهذب.": "audio/voice_e2d10f3e.mp3",
+  "في الصف أنا فراغ إلى المعلم.": "audio/voice_f8c42188.mp3",
+  "إذا أخطأت في القراءة، فراغ .": "audio/voice_d45e20e5.mp3",
+  "أتعامل مع زملائي ب فراغ .": "audio/voice_ec357d2c.mp3",
+  "ركب عادل فراغ .": "audio/voice_ff09fb1f.mp3",
+  "قال الطفل، شكرا يا فراغ .": "audio/voice_c75f2406.mp3",
+  "في الصف فراغ للمعلم.": "audio/voice_81f09947.mp3",
+  "أي مشهد يدل على التعاون؟": "audio/voice_fe0081c0.mp3",
+  "اختر صورة الطفل وهو يلعب لعبة.": "audio/voice_3cdb8167.mp3",
+  "اختر صورة بيت الجار.": "audio/voice_35e57a7d.mp3",
+  "اختر صورة الطائرة.": "audio/voice_9e4f9de3.mp3",
+  "أين يجلس المسافر؟": "audio/voice_3fc3db80.mp3",
+  "ماذا يجهز الطالب للمدرسة؟": "audio/voice_8361e0e8.mp3",
+  "اختر صورة احترام الزملاء.": "audio/voice_d44605a7.mp3",
+  "اختر المشهد الذي يدل على المساعدة.": "audio/voice_d32ed17a.mp3",
+  "مراجعة المكتسبات السابقة": "audio/voice_7db38cf1.mp3",
+  "أكمل الحرف المناسب": "audio/voice_7a7e4b58.mp3",
+  "تاء مفتوحة أو مربوطة": "audio/voice_1900a3fe.mp3",
+  "اختر ى أو ي": "audio/voice_64f6e31f.mp3",
+  "اسم الإشارة المناسب": "audio/voice_c0c860a5.mp3",
+  "صح أو خطأ لغوي": "audio/voice_5a0f555e.mp3",
+  "رتب الكلمات لتكوين جملة": "audio/voice_790ab823.mp3",
+  "رتب جملة ثانية": "audio/voice_a543ee5f.mp3",
+  "صنف الكلمة": "audio/voice_41cd1f8d.mp3",
+  "أداة استفهام": "audio/voice_476a1ae3.mp3",
+  "فعل مناسب": "audio/voice_8199b79a.mp3",
+  "علامة ترقيم": "audio/voice_4dc0f073.mp3",
+  "استمع واختر كلمة": "audio/voice_a3e473f2.mp3",
+  "أتعلم فن الخط": "audio/voice_a33eb685.mp3",
+  "صح أو خطأ في الخط": "audio/voice_37d87e97.mp3",
+  "مكان الكتابة": "audio/voice_612a62fc.mp3",
+  "اربط الكلمة بالمهارة": "audio/voice_f65e102c.mp3",
+  "حرف ينزل منه جزء": "audio/voice_2a47b271.mp3",
+  "استمع واختر": "audio/voice_6bdb9ae5.mp3",
+  "جملة خطية": "audio/voice_dbdfa5fd.mp3",
+  "نشاطات التهيئة": "audio/voice_8f16946b.mp3",
+  "صح أو خطأ": "audio/voice_28b4b8a6.mp3",
+  "أكمل الجملة": "audio/voice_c3b19129.mp3",
+  "صفة جميلة": "audio/voice_649bab76.mp3",
+  "صفة غير مناسبة": "audio/voice_229172f5.mp3",
+  "صنف الصفات": "audio/voice_d38c5b77.mp3",
+  "ذاكرة الصفات": "audio/voice_2e35a751.mp3",
+  "اختر موقف التعاون": "audio/voice_b5bdf006.mp3",
+  "نص الاستماع، شكرا يا جاري": "audio/voice_66429456.mp3",
+  "اختر الصورة الصحيحة": "audio/voice_36c5db18.mp3",
+  "أين وصلت اللعبة؟": "audio/voice_cbd669bb.mp3",
+  "رتب أحداث القصة": "audio/voice_1c525c88.mp3",
+  "اربط الكلمة بالصورة": "audio/voice_c71ac2ce.mp3",
+  "لعبة الذاكرة": "audio/voice_58fb44b8.mp3",
+  "أكمل العبارة": "audio/voice_f3a74943.mp3",
+  "أداة سؤال، كيف؟": "audio/voice_cac6f4e0.mp3",
+  "أداة سؤال، أين؟": "audio/voice_e4cf17fb.mp3",
+  "النشيد، آداب الحديث": "audio/voice_65b8e7e5.mp3",
+  "أكمل من النشيد": "audio/voice_c08d5cb9.mp3",
+  "أدب الحديث": "audio/voice_2ea7a283.mp3",
+  "صح أو خطأ في آداب الحديث": "audio/voice_284c997d.mp3",
+  "اربط السلوك بالمعنى": "audio/voice_fd49d529.mp3",
+  "أكمل السلوك": "audio/voice_c8d14d67.mp3",
+  "ذاكرة آداب الحديث": "audio/voice_74bfdc6b.mp3",
+  "الدرس الأول، عادل في الطائرة": "audio/voice_d2e1ecc.mp3",
+  "اختر المقعد": "audio/voice_60b712b3.mp3",
+  "رتب أحداث الدرس": "audio/voice_152ff1bd.mp3",
+  "المقعد": "audio/voice_f04a1285.mp3",
+  "أداة سؤال، لماذا؟": "audio/voice_34d5f597.mp3",
+  "ذاكرة مفردات عادل": "audio/voice_62801131.mp3",
+  "الدرس الثاني، عام دراسي جديد": "audio/voice_46a1da2f.mp3",
+  "اختر الحقيبة": "audio/voice_ca1242f8.mp3",
+  "السلوك الصحيح": "audio/voice_6139eb80.mp3",
+  "المحاولة": "audio/voice_c409b41c.mp3",
+  "اربط السلوك بالصورة": "audio/voice_37f75aa5.mp3",
+  "رتب يوم الطالب": "audio/voice_976827e0.mp3",
+  "احترام الزملاء": "audio/voice_cdd9827a.mp3",
+  "نموذج اختبار الوحدة": "audio/voice_bdef9d4d.mp3",
+  "اختبار صح أو خطأ": "audio/voice_15e3a933.mp3",
+  "اختبار إكمال": "audio/voice_249fb092.mp3",
+  "اختبار مفردات": "audio/voice_4afa6f51.mp3",
+  "اختبار قيم": "audio/voice_6002b95.mp3",
+  "اختبار استماع": "audio/voice_2caee5b1.mp3",
+  "اختبار صور": "audio/voice_55175d46.mp3",
+  "اختبار ترتيب": "audio/voice_c514ee25.mp3",
+  "اختبار ربط": "audio/voice_1480e8d0.mp3",
+  "التقويم التجميعي": "audio/voice_e5bf125c.mp3",
+  "تقويم القيم": "audio/voice_f793195c.mp3",
+  "تقويم المفردات": "audio/voice_78f36b96.mp3",
+  "تقويم الاستماع": "audio/voice_81743d2.mp3",
+  "تقويم السلوك المدرسي": "audio/voice_239e77c8.mp3",
+  "تقويم لغوي": "audio/voice_f0b1be56.mp3",
+  "تقويم الصور": "audio/voice_f01363af.mp3",
+  "تقويم ترتيب الأحداث": "audio/voice_684590eb.mp3",
+  "تقويم الربط": "audio/voice_b1550a65.mp3",
+  "تقويم الذاكرة": "audio/voice_6fc0ad8f.mp3",
+  "تقويم استمع واختر": "audio/voice_bc3e1f2c.mp3",
+  "تمارين مكثفة قبل الوحدة، حروف، كلمات، جمل، علامات ترقيم.": "audio/voice_c3c488fc.mp3",
+  "تمارين تفاعلية عن الكتابة على السطر واتجاه الحروف.": "audio/voice_7de72f02.mp3",
+  "تمييز الصفات الجميلة وغير المناسبة من مدخل الوحدة.": "audio/voice_a2a7d51a.mp3",
+  "تمارين مكثفة على قصة الجار وتسلسل الأحداث والأسئلة.": "audio/voice_5aad0e3e.mp3",
+  "تمارين على آداب الحديث، لا أرفع صوتي، لا أقاطع، وأحسن الكلام.": "audio/voice_2845c300.mp3",
+  "تمارين مكثفة على المفردات والأحداث والقيم في درس عادل.": "audio/voice_70f6aa2.mp3",
+  "تمارين عن الاستعداد للمدرسة وآداب الصف والقراءة.": "audio/voice_f25a31d5.mp3",
+  "اختبار تفاعلي يحاكي أسئلة الاختيار والإكمال والفهم.": "audio/voice_47adc97e.mp3",
+  "تقويم شامل بعد تكثيف تدريبات الوحدة الأولى.": "audio/voice_78ae1bf1.mp3",
+  "مرحبا يا بطل، أنا باسل. سأقرأ معك وأشجعك في كل نشاط.": "audio/voice_645ae407.mp3",
+  "اختر المرحلة المناسبة يا بطل. كل مرحلة تبدأ بقصة، ثم ألعاب قصيرة، وأنا سأعطيك التعليمات تلقائيا.": "audio/voice_e78c0e0b.mp3",
+  "اختر اللعبة التالية يا بطل، وسأبقى معك خطوة بخطوة.": "audio/voice_e3355a0d.mp3",
+  "لا بأس يا بطل، سنراجع القصة مرة أخرى ثم نحاول بهدوء.": "audio/voice_206b43dc.mp3",
+  "رائع يا بطل! أنهيت المرحلة بنجاح.": "audio/voice_b1c230d6.mp3",
+  "هذا تقريرك يا بطل. انظر إلى تقدمك الجميل، وإذا احتجت سنعيد التدريب خطوة بخطوة.": "audio/voice_d5f4f519.mp3",
+  "هذا اختبار الصوت. إذا سمعتني فالصوت يعمل الآن.": "audio/voice_3d00b761.mp3",
+  "كلمة الطريق تبدأ بال.": "audio/voice_9dcfd3e8.mp3",
+  "كلمة عادل تبدأ بال.": "audio/voice_e5296378.mp3",
+  "نضع علامة الاستفهام بعد السؤال.": "audio/voice_3773afd2.mp3",
+  "الجملة المفيدة لها معنى كامل.": "audio/voice_3a03880b.mp3",
+  "أحاول أن تكون كلماتي واضحة وجميلة.": "audio/voice_6500c04a.mp3",
+  "أكتب الحروف بلا ترتيب.": "audio/voice_6c641877.mp3",
+  "السطر يساعدني على تنظيم الكتابة.": "audio/voice_21b0048.mp3",
+  "الطالب المتعاون يساعد زملاءه.": "audio/voice_52bf46f0.mp3",
+  "الكذب صفة جميلة.": "audio/voice_28b4b6d0.mp3",
+  "الأمين يحافظ على الأشياء.": "audio/voice_b9ccc793.mp3",
+  "البخيل صفة نحبها.": "audio/voice_83fa6f10.mp3",
+  "الكريم يعطي ويحب الخير.": "audio/voice_447a72b8.mp3",
+  "المهذب يتكلم بأدب.": "audio/voice_3969bc40.mp3",
+  "طلب الطفل لعبته بأدب.": "audio/voice_28f61df5.mp3",
+  "قال الطفل لجاره كلاما سيئا.": "audio/voice_6b6d613e.mp3",
+  "شكر الطفل جاره في نهاية القصة.": "audio/voice_307854b4.mp3",
+  "الجار رفض مساعدة الطفل دائما.": "audio/voice_17809e07.mp3",
+  "أستمع لمن يتحدث.": "audio/voice_c78ac47b.mp3",
+  "أقاطع المتحدث كثيرا.": "audio/voice_f18e1636.mp3",
+  "أحسن حين أقول كلاما طيبا.": "audio/voice_c29997f6.mp3",
+  "رفع الصوت دائما من الأدب.": "audio/voice_6848a888.mp3",
+  "عادل يساعد الآخرين.": "audio/voice_637520f6.mp3",
+  "الطائرة تسير في البحر.": "audio/voice_22534fcc.mp3",
+  "المقعد مكان للجلوس.": "audio/voice_f438a4a7.mp3",
+  "المسافرون يصعدون إلى الطائرة.": "audio/voice_d15c6ad5.mp3",
+  "أجهز حقيبتي قبل المدرسة.": "audio/voice_f05ecd76.mp3",
+  "أقاطع المعلم أثناء الشرح.": "audio/voice_c53783b4.mp3",
+  "أحترم زملائي في الصف.": "audio/voice_4860f0f1.mp3",
+  "إذا أخطأت لا أحاول مرة أخرى.": "audio/voice_654616c8.mp3",
+  "الأدب صفة جميلة.": "audio/voice_e88b229.mp3",
+  "أقول لجاري، شكرا.": "audio/voice_9ff062d7.mp3",
+  "أزعج زملائي في الصف.": "audio/voice_4cac703f.mp3",
+  "عادل كان في الطائرة.": "audio/voice_fcb5f9b4.mp3",
+  "الكذب من الصفات الجميلة.": "audio/voice_7319a0eb.mp3",
+  "التعاون صفة جميلة.": "audio/voice_8eee2ddf.mp3",
+  "لا أشكر من يساعدني.": "audio/voice_8389383c.mp3",
+  "أستمع للمتحدث ولا أقاطعه.": "audio/voice_312b3643.mp3",
+  "احترام الآخرين من السلوك الحسن.": "audio/voice_7132af55.mp3",
+  "في الربيع": "audio/voice_189522a1.mp3",
+  "تخضر": "audio/voice_e893fd74.mp3",
+  "الأشجار": "audio/voice_48cfd663.mp3",
+  "اجتمعت الأسرة": "audio/voice_91e3575f.mp3",
+  "لتناول": "audio/voice_196771b4.mp3",
+  "طعام العشاء": "audio/voice_4b02a325.mp3",
+  "كان الطفل يلعب لعبة": "audio/voice_1ce95b17.mp3",
+  "وصلت اللعبة إلى بيت الجار": "audio/voice_879dab3a.mp3",
+  "طلب الطفل لعبته بأدب": "audio/voice_27453779.mp3",
+  "قال الطفل، شكرا يا جاري": "audio/voice_82dca3a5.mp3",
+  "ركب عادل الطائرة": "audio/voice_cda13c81.mp3",
+  "جلس على المقعد": "audio/voice_ca6baf1a.mp3",
+  "رأى من يحتاج إلى مساعدة": "audio/voice_3c1a6057.mp3",
+  "ساعد عادل غيره": "audio/voice_92930fc2.mp3",
+  "أجهز حقيبتي": "audio/voice_53d39e30.mp3",
+  "أذهب إلى المدرسة": "audio/voice_d0753f23.mp3",
+  "أستمع إلى المعلم": "audio/voice_377ee5e5.mp3",
+  "أحاول القراءة من جديد": "audio/voice_cc74d768.mp3",
+  "أستمع للقصة": "audio/voice_ca489d49.mp3",
+  "أجيب عن السؤال": "audio/voice_8ebfab2a.mp3",
+  "أراجع خطئي": "audio/voice_dbc59798.mp3",
+  "أحاول مرة أخرى": "audio/voice_3c369e6e.mp3",
+  "أشاهد القصة": "audio/voice_3577ac74.mp3",
+  "أستمع جيدا": "audio/voice_7fa95873.mp3",
+  "أحل التمرين": "audio/voice_8c97eb4a.mp3",
+  "أراجع وأحاول من جديد": "audio/voice_c4f56091.mp3",
+  "اضغط زر الاستماع أولا، ثم اختر الإجابة الصحيحة.": "audio/voice_882c3d31.mp3",
+  "اختر الكلمة، ثم ضعها تحت الصورة المناسبة.": "audio/voice_6eee10ea.mp3",
+  "رتب الخطوات من البداية إلى النهاية بهدوء.": "audio/voice_5d2fcf85.mp3",
+  "افتح بطاقتين متشابهتين.": "audio/voice_edae401d.mp3",
+  "عدد محاولات فتح البطاقات لا يحسب خطأ.": "audio/voice_78135555.mp3"
+};
+
+function naturalVoiceHash(str){
+  // FNV-1a simple hash for stable local filenames
+  let h = 2166136261;
+  str = cleanSpeechText(str);
+  for(let i=0;i<str.length;i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function audioKeyJS(txt){
+  return String(txt || '')
+    .replace(/<[^>]+>/g,' ')
+    .replace(/\$\{[^}]+\}/g,' ')
+    .replace(/[⭐🎉✅❌🔊🖼️🧩🔢🧠✍️🏆🏫✈️🤝🏘️📚✒️❓🏃🎵🗣️💺🎒📝☝️🌟🚫👂🦉]/g,' ')
+    .replace(/&nbsp;/g,' ')
+    .replace(/&amp;/g,'و')
+    .replace(/[:：]/g,'، ')
+    .replace(/_____/g,' فراغ ')
+    .replace(/____/g,' فراغ ')
+    .replace(/ـ/g,'')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
+    .replace(/[\[\]{}<>`|=+*_#~^]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+function naturalVoicePath(txt){
+  const key = audioKeyJS(txt);
+  if(window.VOICE_MAP && window.VOICE_MAP[key]) return window.VOICE_MAP[key];
+  return 'audio/voice_' + naturalVoiceHash(txt) + '.mp3';
+}
+function refreshArabicVoices(){
+  if(!('speechSynthesis' in window)) return [];
+  const voices = speechSynthesis.getVoices() || [];
+  const arabicVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('ar'));
+  const preferredWords = ['naayf','نايف','hameed','hamed','zariyah','microsoft','natural','online','google','arabic','saudi','ar-sa','ar_sa'];
+  selectedArabicVoice = arabicVoices.find(v => preferredWords.some(w => (v.name + ' ' + v.lang).toLowerCase().includes(w)))
+    || arabicVoices[0]
+    || voices.find(v => /arabic|ar-/i.test(v.name + ' ' + v.lang))
+    || null;
+  return arabicVoices;
+}
+if('speechSynthesis' in window){
+  refreshArabicVoices();
+  speechSynthesis.onvoiceschanged = refreshArabicVoices;
+}
+function cleanSpeechText(txt){
+  return String(txt || '')
+    .replace(/[⭐🎉✅❌🔊🖼️🧩🔢🧠✍️🏆🏫✈️🤝🏘️]/g,' ')
+    .replace(/[:：]/g,'، ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function splitSpeechText(txt){
+  const cleaned = cleanSpeechText(txt);
+  const parts = cleaned.replace(/[؛،]/g,'.').split(/[\.؟!\n]+/).map(x => x.trim()).filter(Boolean);
+  return parts.length ? parts : [cleaned];
+}
+function showMissingVoice(path, txt){
+  const f = document.getElementById('feedback');
+  if(f){
+    f.className='feedback bad';
+    f.innerHTML='تنبيه: لم أجد ملف الصوت الطبيعي داخل مجلد audio، لذلك سأستخدم صوت المتصفح مؤقتًا.<br><small>'+path+'</small>';
+  }
+}
+function speakBrowserFallback(txt,isBasel=false){
+  // تشغيل مباشر بصوت المتصفح؛ لا يحتاج ملفات MP3
+  if(!('speechSynthesis' in window)){
+    alert('الصوت غير مدعوم في هذا المتصفح. افتح المشروع على Google Chrome أو Microsoft Edge.');
+    if(isBasel) stopBaselLipSync();
+    return;
+  }
+
+  const parts = splitSpeechText(txt);
+  if(!parts.length){
+    if(isBasel) stopBaselLipSync();
+    return;
+  }
+
+  speechSynthesis.cancel();
+  try{ speechSynthesis.resume(); }catch(e){}
+
+  let index = 0;
+  function playNext(){
+    if(index >= parts.length){
+      if(isBasel) stopBaselLipSync();
+      return;
+    }
+
+    const u = new SpeechSynthesisUtterance(parts[index++]);
+    u.lang = 'ar-SA';
+    u.rate = 0.86;
+    u.pitch = isBasel ? 1.08 : 1.0;
+    u.volume = 1;
+
+    const arVoices = refreshArabicVoices();
+    if(selectedArabicVoice) u.voice = selectedArabicVoice;
+    else if(arVoices && arVoices.length) u.voice = arVoices[0];
+
+    u.onend = playNext;
+    u.onerror = () => {
+      if(isBasel) stopBaselLipSync();
+      const f = document.getElementById('feedback');
+      if(f){
+        f.className='feedback bad';
+        f.textContent='لم يعمل صوت المتصفح. جرّب فتح المشروع في Google Chrome أو Microsoft Edge، ثم اضغط زر الصوت مرة أخرى.';
+      }
+    };
+
+    speechSynthesis.speak(u);
+  }
+
+  playNext();
+}
+
+function showSoundStatus(msg,type='info'){
+  const f = document.getElementById('feedback');
+  if(f){
+    f.className = 'feedback ' + (type==='bad' ? 'bad' : 'good');
+    f.textContent = msg;
+  }
+  const p = document.getElementById('studentPill');
+  if(p && type!=='silent') p.textContent = soundUnlocked ? 'الصوت مفعل ✅' : (state.studentName || 'طالب جديد');
+}
+
+function markSoundUnlocked(){
+  soundUnlocked = true;
+  try{ if('speechSynthesis' in window) speechSynthesis.resume(); }catch(e){}
+  showSoundStatus('تم تفعيل الصوت. الآن افتح الدرس واضغط أزرار الاستماع.', 'good');
+}
+
+function playBrowserSpeech(txt,isBasel=false){
+  // fallback مباشر عندما لا يجد MP3 أو يمنع المتصفح تشغيل الملف.
+  speakBrowserFallback(txt,isBasel);
+}
+
+function speak(txt,isBasel=false){
+  txt = String(txt || '').trim();
+  if(!txt) return;
+
+  stopSpeech(false);
+  if(isBasel) startBaselLipSync();
+
+  const path = naturalVoicePath(txt);
+  currentAudioPlayer = new Audio(path);
+  currentAudioPlayer.preload = 'auto';
+  currentAudioPlayer.volume = 1;
+  currentAudioPlayer.playbackRate = 1.0;
+
+  currentAudioPlayer.onplay = () => {
+    markSoundUnlocked();
+    lastSoundError = '';
+  };
+
+  currentAudioPlayer.onended = () => {
+    if(isBasel) stopBaselLipSync();
+    currentAudioPlayer = null;
+  };
+
+  currentAudioPlayer.onerror = () => {
+    lastSoundError = 'لم يجد ملف الصوت: ' + path;
+    currentAudioPlayer = null;
+    playBrowserSpeech(txt,isBasel);
+  };
+
+  currentAudioPlayer.play().then(() => {
+    markSoundUnlocked();
+  }).catch((err) => {
+    lastSoundError = String(err && err.message ? err.message : err);
+    currentAudioPlayer = null;
+
+    // إذا كان سبب المنع هو عدم وجود نقرة من المستخدم، نوضح ذلك بدل الصمت.
+    if(!soundUnlocked){
+      showSoundStatus('المتصفح يمنع تشغيل الصوت تلقائيًا عند فتح الصفحة. اضغط زر تفعيل/اختبار الصوت أولًا.', 'bad');
+    }
+
+    playBrowserSpeech(txt,isBasel);
+  });
+}
+
+function stopSpeech(stopBasel=true){
+  try{
+    if(currentAudioPlayer){
+      currentAudioPlayer.pause();
+      currentAudioPlayer.currentTime = 0;
+      currentAudioPlayer = null;
+    }
+  }catch(e){}
+  try{
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+  }catch(e){}
+  if(stopBasel) stopBaselLipSync();
+}
+
+function testSound(){
+  // هذا الزر مهم لأنه يفتح إذن الصوت داخل المتصفح.
+  soundUnlocked = true;
+  baselSet('excited','هذا اختبار الصوت. إذا سمعتني فالصوت يعمل الآن.');
+  speak('هذا اختبار الصوت. إذا سمعتني فالصوت يعمل الآن.', true);
+
+  // بعد الاختبار، إذا كانت هناك رسالة مؤجلة لباسل من الصفحة الحالية، حاول تشغيلها لاحقًا.
+  setTimeout(()=>{
+    if(pendingBaselMessage && pendingBaselMessage !== 'هذا اختبار الصوت. إذا سمعتني فالصوت يعمل الآن.'){
+      try{ baselSpeak(pendingBaselMessage); }catch(e){}
+      pendingBaselMessage = '';
+    }
+  }, 1800);
+}
+
+// أي ضغطة داخل الصفحة تجهز الصوت لاحقًا، لكن التشغيل الحقيقي يحتاج زر استماع أو اختبار.
+document.addEventListener('click', ()=>{
+  soundUnlocked = true;
+  try{ if('speechSynthesis' in window) speechSynthesis.resume(); }catch(e){}
+}, {capture:true});
+
+function safeSpeak(t){return String(t).replace(/[\\'"`]/g,' ')}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+pill();showHome();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      console.log('SW registered:', reg.scope);
+    }).catch(function(err){
+      console.log('SW error:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
+<style id='basel_safe_fix'>
+.basel-bars{display:none!important}
+.basel-avatar img{object-position:center center}
+.basel-avatar.speaking img{animation:baselSafeTalk .55s ease-in-out infinite alternate!important}
+@keyframes baselSafeTalk{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-2px) scale(1.035)}}
+</style>
